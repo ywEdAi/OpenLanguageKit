@@ -814,3 +814,263 @@
 - `picture-book.html`、`space-3d.html` 没有动
 - `exchange-script-es/fr` 没有儿童版场景：现在不显示“儿童版”开关，带 `variant=child` 打开时显示标准版和一行说明
 - `paradigm-apply-es/fr` 没有 wug 题：儿童版只是字大、语速慢、每轮 5 题，和日语、中文包一样，开关保留
+
+## 西班牙语、法语 A2 的第一批积木（2026-11-18）
+
+A2 的 10 个数据包：`story-es/fr`、`culture-incident-es/fr`、`repair-and-backchannel-es/fr`、`template-write-es/fr`、`variety-map-es/fr`。下面按积木分列。没有做的：
+
+- aspect-timeline、choose-by-intent、form-for-meaning、usage-boundary、register-calibrate、listen-for-data：这六种原语在 `blocks/` 里没有积木页面，只有 asset library 里的英语页面；所以 ser／estar、por／para、indefinido／imperfecto、passé composé／imparfait、tú／usted 的请求、听数字和时间这些 A2 重点都还没有练习页面，要先写积木
+- story-frames 用过去时讲故事，但页面不判断两种过去时选得对不对，不能当作 aspect-timeline 的替代
+- clause-constraint（kt:fr-g-si-present）、viewpoint-direction（kt:es-deixis-llevar-traer、kt:fr-g-place-a2）、role-marking（kt:es-personal-a、间接宾语代词）这次没有做
+- exchange-script、real-document-scan、paradigm-apply 的 A2 内容没有做：这几个积木已经有 es／fr 包，这次只加新文件
+
+## story-frames（西班牙语、法语包）
+
+没做到契约的地方：
+
+- es／fr 用的是英语包的同一个故事（`KT_SCENES["rabbit-carrot"]`，注册表里用 `scenes` 指向 data/story-frames.js）：六幅画、讲述顺序、发生顺序、押注点和连接关系完全相同，只换了语言包；每种语言只有这一个故事
+- 故事是第三人称的小故事，不是学习者自己的经历；kt:es-act-narrative 里的开场和听者反应（¿Sabes qué me pasó?、¡No me digas!）、kt:fr-fn-narrate 里的评论句（C'était incroyable !）没有练
+- 页面不判断两种过去时选得对不对：原文里事件用 indefinido／passé composé、状态用 imperfecto／imparfait，但复述的核对只有连接词表和几种固定错法（主语后直接跟现在时动词、tener hambre／avoir faim、fr 的助动词 être、es 的 vió／fué）。所以 kt:es-imperfect、kt:es-preterite-regular、kt:es-preterite-irregular、kt:fr-g-pc-vs-imparfait、kt:fr-g-imparfait-description 没有绑定
+- 补叙那一幅：两门课的 A2 都没有过去完成时／愈过去时，这里用时间词（La noche anterior／La nuit d'avant）加简单过去时／复合过去时标出“更早”，页面把这些时间词（以及 antes／avant、había／avait + 分词）当作补叙标记
+- 西班牙语、法语讲故事可以用历史现在时／叙事现在时，页面一律提示改成过去时
+- 没有另写儿童版内容：儿童版沿用页面自己的做法（押注只有两张牌、连接词少三种、复述只要两种连接手段），句子和成人版相同
+- story-frames.html 为此改了三处：注册表里的 `scenes` 指向另一个文件时先加载它（做法同 picture-talk.html）；释义改用 `KTBlock.t` 读取，中文释义旁可以给英文释义（`gEn`、`modelGEn`）；分词时多去掉 ¡ ¿ « » ’ … 这几个标点
+- 页面里“看它是怎么拔的”“夜里那一幅”“六幅图”“五个连接处”这些说法是写死的，换一个故事要改页面
+
+待母语教师核对：
+
+- es：La noche anterior, el topo encontró la zanahoria bajo tierra：母语者在这里多半会说 había encontrado；用时间词加简单过去时教 A2 是否合适
+- es：Tiró y tiró, pero la zanahoria no se movió（no se movía 也说得通）
+- es：Todavía la tenía agarrada 对 A2 是否偏难
+- es：huerto 与 jardín、huerta；agarrar 与 coger；Se echó hacia atrás 是否自然
+- es：De repente, la zanahoria salió, ¡y con ella salió un topo! 的标点和语序
+- es：连接词卡 Pero de repente、Por eso、Mientras 的归类（转折／因果／同时）
+- fr：La nuit d'avant, la taupe a trouvé la carotte sous la terre：母语者在这里多半会说 avait trouvé；La nuit d'avant 偏口语（la veille、la nuit précédente）
+- fr：Il a tiré, tiré, mais la carotte n'a pas bougé（ne bougeait pas 也说得通）
+- fr：Elle la tenait encore 是否自然；… et une taupe aussi ! 省略了动词
+- fr：une très grosse carotte 与 grande；Il s'est penché en arrière；avec les deux mains 与 à deux mains
+- fr：排序卡上的 C'était la nuit. Une taupe a trouvé la carotte sous la terre et elle l'a prise dans ses bras（l'a prise 的性数配合超出本单元）
+- fr：连接词卡 Alors 归为因果、Mais tout à coup 归为转折、Pendant que 归为同时
+- es／fr：机器语音读整段故事的语气、停顿和联诵
+
+## culture-incident（西班牙语、法语包）
+
+没做到契约的地方：
+
+- es／fr 各 6 个事件，没有儿童版事件；culture-incident.html 为此改了一处：数据包没有 child 事件时不显示“儿童版”开关，带 variant=child 打开时显示标准版和一行说明
+- 两个包只写西班牙和法国的场合，其他西班牙语、法语地区的差别只写在“也有人会这样”和说明里，没有做成事件
+- 积木的问题点必须是对话里的一句话：手势和动作（贴面、送花）只能写进旁白，由下一句话来反应
+- es：primitive-map 里的“有人打喷嚏”“同事升职”（kt:es-fn-celebrations-wishes）、守时和人际距离（kt:es-soc-intercultural）没有做；kt:es-cult-society-arts（分辨各国的文化人物）不是误会事件，没有绑定；kt:es-fn-thanks-apologies、kt:es-str-nonverbal、kt:es-soc-names-surnames 没有做
+- es：kt:es-soc-tu-usted 在 primitive-map 里没有绑到 prim:culture-incident，这里按实际练到的内容（电梯里的 usted）列入 kcs
+- fr：primitive-map 里“带菊花去吃晚饭”（kt:fr-lex-customs）没有做：问题不在哪一句话，五个类别都放不进去，花的含义也待核对；换成了贴面礼和送花（没有文化误会）两个事件
+- fr：kt:fr-fn-greetings 在 primitive-map 里没有绑到 prim:culture-incident，这里按实际练到的内容（Bonne nuit／Bonsoir）列入 kcs
+- fr：kt:fr-soc-money 只做了问工资和 c'est moi qui invite；小费（service compris）、刷卡没有做
+- es 的 te-invito 和 fr 的 cest-moi-qui-invite、es 的 dos-besos 和 fr 的 la-bise、es 的 regalo-luego 和 fr 的 fleurs 结构相同，只是换了语言和细节
+
+待母语教师核对：
+
+- es：te-invito：坚持各付各的是否真的会让对方不舒服，因人、因年龄而不同；pagar a medias 的说法；Deja, deja 和 ¡Hecho! 对 A2 是否合适
+- es：enhorabuena-antes：¿Enhorabuena? Pero si todavía no he aprobado… 的反应是否自然；¡Felicidades! 判为“改动没落在这一类上”
+- es：vecina-usted：对年长邻居说 Oye, ¿y tú…? 的失礼程度各地、各年龄层不同；joven 作称呼、¿Es usted el nuevo vecino del segundo? 是否自然
+- es：sobremesa：三点半吃完甜点、饭后喝咖啡聊天是常见做法不是规则；Os ayudo、con vosotros 用了 vosotros；¿Te ha gustado la paella? 用现在完成时
+- es：dos-besos：只写马德里朋友聚会这一种情况；En mi país damos la mano, ¿te importa? 是否自然
+- es：regalo-luego：礼物当面拆还是过后拆，这里不下结论
+- es：留在练习外、待确认的题材：¡Salud! ／ ¡Jesús!、对吃饭的人说 ¡Que aproveche!、进小店和电梯打招呼、约会迟到多久算正常
+- fr：tu-pharmacie：药剂师用 Bonjour, monsieur 回答并继续用 vous 是否自然；pour la toux 与 contre la toux
+- fr：salaire：问工资的冒险程度因行业、年龄、关系而不同；Euh… ça dépend 是否自然
+- fr：cest-moi-qui-invite：坚持各付各的是否真的让对方不舒服；Laisse、Ça marche ! 对 A2 是否合适
+- fr：bonne-nuit：Bonne nuit ? Mais… vous partez déjà ? 的反应是否写得过头；魁北克用法只提了一句
+- fr：la-bise：贴几下这里不写；Chez nous, on se serre la main. Ça te va ? 是否自然
+- fr：fleurs：送什么花合适不下结论（菊花、红玫瑰没有放进练习）
+- fr：留在练习外、待确认的题材：进店先说 Bonjour、晚饭迟到一刻钟、小费、碰杯时的说法和目光、galette des rois
+- es／fr：所有 cat、关系刻度和改写选项的 kind 是编写者判断；内心独白里的原因是虚构的
+
+## repair-and-backchannel（西班牙语、法语包）
+
+没做到契约的地方：
+
+- es／fr 各两段对话加一段第 3 步对话（英语包另有一段儿童版）；两个包都没有儿童版对话：页面不显示“儿童版”开关，带 `variant=child` 打开时显示标准版和一行说明
+- repair-and-backchannel.html 为此改了两处：数据包没有 `child: true` 的对话时不显示儿童版开关（做法同 exchange-script.html）；一段对话可以自带说法表（`dialogue.phrases`），没列出的动作退回数据包的说法表。es／fr 用它在同一个包里放 usted／vous 的服务场合和 tú／tu 的朋友对话
+- 页面的八个修复动作是固定的：法语“说得太含糊，请对方说具体”（C'est-à-dire ?、Vous pouvez être plus précise ?）放在“复述确认”这个动作下面，动作名和实际做的事不完全一致
+- es：听朋友讲故事时的反应（¿De verdad?、¡No me digas!、¿Y entonces?）做成了一个“对方停下来等你反应”的时刻，只有一处；知识点绑定里写的“在每个停顿处都要有反应、反应放错地方要记录”没有做到，页面也听不到学习者说话
+- 一句预写的台词不会因为前面没修复而改变：没问清楚也会照样往下走，只在结局里说出了什么错
+- 插话的说法把要说的内容直接拼在后面（{x}），同一个时刻里选了别的动作时，拼出来的句子可能不通
+- 第 4 步的三个选项（答应／只是在听／委婉拒绝）是页面固定的；说明文字里举的例子仍是 uh-huh、はい、嗯
+- kt:es-fn-telephone、kt:fr-fn-telephone 没有绑定：两个包里都有电话对话，但电话套语（¿Dígame?、Allô、留言）不是练习的对象，这两个知识点在 primitive-map 里也没有绑到这个原语
+- kt:fr-dis-interrupt 的辅助绑定（对朋友和对老师插话，选正式程度）没有做成同一场合换对象的对照，只是两段对话各用一种称呼
+- kt:fr-str-paraphrase（说不出词时换个说法）没有做
+- 对方的话由语音合成朗读（es-ES／fr-FR），“说得太快”只是把语速调到 1.5 倍；没有装对应语音的浏览器只能看文字
+
+待母语教师核对：
+
+- es：医疗中心和旅馆的对话用 usted；西班牙不少服务场合直接用 tú，请确认教哪一种
+- es：Quería pedir cita con la doctora Ruiz／Tengo un hueco el jueves／¿Me deja su tarjeta sanitaria? 是否自然；tarjeta sanitaria 是西班牙的说法
+- es：planta baja 用 o sea 解释是否自然；Perdón, ¿ha dicho trece o tres?（现在完成时）对刚到 A2 的学习者是否合适
+- es：归为生硬的说法：Repita.／Usted habla muy rápido.／Espere.／¡Cállese!／¡Cállate!／Eso no me interesa.；¿Qué?、Repite、Hablas muy rápido 是否算生硬没有把握，没有放进练习
+- es：朋友讲故事时一直不出声会被理解为不感兴趣，这一条按知识点的描述写，各地、各人感受不同
+- es：Total, que al final me regaló un kilo de nísperos／Una frutería es una tienda de fruta, ya sabes 是否自然
+- es：quedamos a las siete menos cuarto（西班牙的 quedar，拉美说法不同）
+- es：señal（订金）与 anticipo、depósito；Puede llegar a partir de las dos
+- es：Pues… a ver…／A ver, déjame pensar… 用来争取时间是否自然
+- es：Vale、Ya、Ya, ya、Claro、Te entiendo 是“在听”还是“同意”随语境变化很大，没有放进第 4 步（es-a2 的 Vale 后面带了时间，按答应处理）
+- es：Ajá… el sábado… es que tengo mucho trabajo（es-a1）、Uf… pues… es que la necesita mi hermano（es-a4）是否自然
+- fr：Le docteur a de la place mardi seize／il faut arriver un peu en avance／pour remplir une fiche 是否自然
+- fr：carte Vitale 的解释（医保卡、绿色的卡；没有就在诊所直接付钱）是简化说法，报销规则没有核对；第一次看诊做 contrôle 和 détartrage 只是为了引出生词
+- fr：Vous pouvez être plus précise ?（对女秘书用阴性）；学习者看不到对方性别时是否换成不分性别的问法
+- fr：电话里沉默后对方说 Allô ? 再挂断，这个后果是否写得过头
+- fr：归为生硬的说法：Quoi ?（对陌生人）／Répétez.／Vous parlez trop vite.／Attendez.（单独一个）／Stop !／Ne parlez pas de ça.／Tais-toi !／Ça ne m'intéresse pas；朋友之间的 Quoi ?、Répète 没有放进练习
+- fr：un truc sucré（口语的 truc）、Pas de bonbons, il y en a déjà beaucoup（代词 en）对 A2 是否合适；je t'ai raconté mes vacances en Bretagne ?／Samedi, je préfère 是否自然
+- fr：midi et quart／midi moins le quart／douze heures quinze 的说法
+- fr：acompte（没有讲它和 arrhes 的区别）；L'accueil est ouvert à partir de quinze heures；la porte ferme assez tôt
+- fr：Euh… attendez, je réfléchis…／Euh… voyons… 用来争取时间是否自然
+- fr：Ouais、单独的 D'accord、Oui oui、Hm hm 是“在听”还是“同意”随语境和语调变化很大，没有放进第 4 步（fr-a2 的 D'accord 后面带了时间，按答应处理）
+- fr：ça va être compliqué 作为委婉拒绝（fr-a1）；Ah bon ? 解释为“有点意外、想听下去”（fr-a6）
+- es／fr：语音合成读 ¿dígame?、nísperos、Ajá、Mm-hm、Euh、省略号处的停顿，以及 seize／treize、tres／trece 是否清楚
+
+## template-write（西班牙语、法语包）
+
+没做到契约的地方：
+
+- 页面只按数据包的词表核对套话和要点（称呼、结尾、tú／usted、tu／vous、日期、时间）；动词变位、重音符号、¿ ¡、法语标点前的空格、语气都不判，换了说法的地方记为“页面判断不了”，由学习者对照范文自评
+- template-write.html 为此改了两处：拉丁字母的整词匹配把带重音的字母也算作字母（否则 te 会在 fête 里、ana 会在 mañana 里被认出来）；切句时 Sr.／Sra.／Srta.／Dra. 后面的点不算句号
+- “全篇用 usted／vous”只是禁用词表（tu、te、ton、puedes……），不看上下文；动词用错人称但不在词表里的，页面发现不了
+- es：没有表格类模板，kt:es-fn-personal-details、kt:es-days-months-dates、kt:es-act-reading-signs-forms、kt:es-act-short-messages（A1，绑定在这个原语上）没有做；信头的日期（Madrid, 3 de mayo de 2026）和 P. D. 没有做；贺卡只做了生日和祝贺新工作，婚礼、康复（¡Que te mejores!）没有做
+- es：¡Que…! 的祝愿只当整句核对，不练虚拟式
+- fr：正式信件只做了邮件（Objet、Madame, Monsieur、Cordialement），纸质信件的版式（寄信人、收信人、日期的位置）和 Veuillez agréer… 全句没有做；投诉信没有做
+- fr：生平卡只有一个虚构人物，五栏各写一句；只有出生一栏核对助动词和性数一致（est née），其余栏只核对年份和关键词，性格一栏是自评；没有做“100 词的生平短文”
+- fr：kt:fr-fn-organise 的“筹备表（tâche／qui／quand）”做成了一条分工的聊天消息，不是表格；截止日期没有做
+- fr：kt:fr-fn-personal-info、kt:fr-act-forms、kt:fr-soc-informal-letter、kt:fr-act-write-messages（A1，绑定在这个原语上）没有做
+- 两个包都没有儿童版内容；这个积木本来就不显示“儿童版”开关，带 variant=child 打开时只是自评选项变成两个（页面原有行为）
+- “收件人看到的”通知预览把主题和正文直接连在一起（页面原有行为）
+
+待母语教师核对：
+
+- es：正式邮件的称呼接受 Buenos días: ／ Buenas tardes: 和 Estimada Carmen:，请确认对不认识的学校秘书是否都合适
+- es：正式称呼后用逗号判为不合格（学院规范用冒号）；实际邮件里逗号很常见，请确认是否要这么严。给朋友的称呼后面用冒号还是逗号页面不核对，范文统一用冒号
+- es：正式结尾接受 Atentamente ／ Un saludo ／ Un cordial saludo ／ Saludos cordiales；Sinceramente 判为不合格
+- es：生日卡上写 ¡Enhorabuena! 只给提醒、不判错；请确认西班牙是否确实不这样说
+- es：Que cumplas muchos más、Un abrazo fuerte 作为范文是否自然
+- es：聊天里对方的消息 Me han dado el trabajo en Sevilla 用现在完成时（西班牙用法），拉美多用 Me dieron；¡Felicitaciones! 也算对
+- es：la felicito ／ le felicito 两种都接受；范文避开了这个选择
+- es：人名接受不带重音符号的写法（Lucia、Lopez）
+- es：留在练习外、待确认的套话：Reciba un cordial saludo、Le saluda atentamente、Quedo a la espera de su respuesta、Muy señor mío
+- fr：正式邮件的称呼接受单独的 Bonjour,；请确认对学校秘书处是否合适
+- fr：正式结尾接受 Cordialement ／ Bien cordialement ／ … salutations distinguées ／ sincères salutations；Sincèrement、Amicalement 判为不合格
+- fr：范文用 Pourriez-vous m'indiquer…（条件式，当作整句记）；A2 学习者是否更适合 Pouvez-vous me dire…
+- fr：生平卡的句子 est née en 1948 à Lyon、Elle a fait ses études de médecine à Grenoble、Elle est devenue médecin en 1975 是否自然；女医生统一用 médecin
+- fr：出生一栏写 Née en 1948 à Lyon（没有 est）判为缺项，因为卡上要求完整的句子
+- fr：人物仍健在，性格一栏的范文用现在时（C'est une personne…）；知识点里的 C'était une personne… 用于已故的人
+- fr：Toi, tu peux acheter les boissons ?、Tu sais quand ils commencent et combien ça coûte ?（升调口语问句）是否最自然
+- fr：给邻居的便条：Bonjour Madame Petit, 的大小写；Excusez-moi par avance pour le bruit 与 Je vous prie de m'excuser pour le bruit；结尾 Bonne journée,
+- fr：留在练习外、待确认的套话：Veuillez agréer, Madame, Monsieur, mes salutations distinguées、Dans l'attente de votre réponse、Monsieur le Directeur
+
+## variety-map（西班牙语、法语包）
+
+没做到契约的地方：
+
+- 页面没有改。说明文字仍是通用的“靠拼写、用词或字形判断”，西班牙语 tiempos 一组实际要看的是时态
+- 每个对照组只有两列变体：页面的一张卡只能属于一列，而各地的分法随项目不同（数字是法国和魁北克对比利时和瑞士，三餐是法国对其余三地），所以法语拆成三个两列的组，没有做成 primitive-map 里写的“法语区地图”
+- 西班牙语 tiempos 一组的第 3 步用逐空选择而不是整段改写：简单过去时本身不是变体标记（Ayer comí 两边都说），词表核对做不了；ayer、el sábado pasado 两处借用了页面的 one2many 样式，答对也显示说明
+- 改写检查只认数据包里的词表：法语数字要用字母写，写成阿拉伯数字页面找不到；magasiner 只接受改成 faire du shopping／faire les magasins／faire les boutiques
+- 儿童版沿用页面的通用做法（6 张卡、只有两列变体、没有第 3 步），两个包没有另写儿童内容；开关保留
+- 没有声音：口音、seseo、yeísmo、魁北克和比利时的语调都需要真人录音
+- kt:es-soc-intercultural、kt:es-soc-greeting-customs、kt:es-soc-meals-timing（习俗对照）没有绑定：这个积木分的是说法，不是习俗
+- kt:fr-soc-spoken-register 没有绑定：那是语体，不是变体；只在魁北克市政通知一题里用 char 点出“这是语体问题”
+- kt:es-soc-variety-awareness、kt:es-lex-food-drink、kt:es-lex-transport-travel 是 A1 的知识点，各只有一两组卡（vosotros／ustedes；zumo／jugo、patatas／papas；billete／boleto）
+- kt:es-fn-attention-getters 只练到接电话的说法（¿Diga?／¿Aló?／¿Bueno?／¿Sí?），Oye／Oiga 的 tú／usted 选择没有做
+
+待母语教师核对：
+
+- es：Hoy he comido 归为“西班牙（半岛标准）”；加那利群岛、加利西亚、阿斯图里亚斯接近拉丁美洲的用法，卡片上没有体现
+- es：Ayer he comido、ha llegado ayer 按知识点判为错误；玻利维亚、秘鲁、阿根廷西北部口语里有这种用法
+- es：Esta semana hemos tenido／tuvimos dos exámenes 这一对；Nunca he estado en Chile 判为各地通用（拉丁美洲也说 Nunca estuve）
+- es：马德里的正式邮件里 Hoy envié los documentos 判为“也可以”
+- es：el mando／el control remoto 这一对；Mi teléfono está muerto 按知识点判为错误
+- es：¿Aló? 的分布；阿根廷、乌拉圭的 ¿Hola? 没有放进练习；¿Bueno? 在马德里判为“也可以”或“不得体”
+- es：¿Ustedes vienen a la fiesta? 在马德里对朋友说判为“也可以”或“不得体”；安达卢西亚西部和加那利群岛对朋友也用 ustedes
+- es：papas 的说明（加那利群岛、安达卢西亚一部分地区也说）；billete 在拉丁美洲指纸币，改写检查一律按“车票”计
+- es：留在练习外的：coche／carro／auto（墨西哥也说 coche）、portátil／laptop、el computador、autobús／camión／colectivo／guagua、tortilla、comida／almuerzo
+- fr：huitante 只在瑞士一部分州使用，卡片归在“比利时、瑞士”一列并加了说明；octante 没有收
+- fr：septante et un 的写法；日内瓦银行的例句 nonante francs
+- fr：魁北克人听到 septante 的反应判为“也可以”或“不得体”
+- fr：三餐一组把比利时、瑞士、魁北克归成一列；三地今天都有人按法国的说法用，法国一些地区也说 souper
+- fr：列日的邀请 Tu viens dîner chez nous dimanche ? 回答 à dimanche soir 判为“不得体”，反馈写的是“可能是中午”
+- fr：魁北克旅馆告示 Le déjeuner est servi de 7 h à 10 h（旅游业也常写 petit déjeuner）
+- fr：week-end 在魁北克也常说，这里归为法国；courriel 在法国是官方推荐词，这里归为魁北克；portable 在魁北克多指笔记本电脑
+- fr：Bienvenue 回答 Merci 是否适合教；char 只用于随意场合的说明
+- fr：留在练习外的：GSM、natel、à tantôt、une fois、chum／blonde、dépanneur、stationnement；非洲法语区的 septante／nonante
+
+## choose-by-intent（按意思选形式）
+
+没做到契约的地方：
+
+- 第 1 步：契约是把“你想表达的是……”直接给学习者；这里按任务说明改成学习者先自己从情境里选出意图（单独记一次作答），选错时才标出线索并把后面的形式题记为提示后完成。
+- 高亮只有情境里的一处线索文字（底色加下划线）；没有时间轴，没有和 prim:aspect-timeline 叠加。
+- 第 2 步的锁定选项不是契约里的“时间范围／信息新旧／说话人立场／什么都没变”，而是“内容变了／和对方的关系变了／没有实际差别／句子不成立”，选对“变了”以后还要选出新意思。西班牙语包没有“没有实际差别”和“关系变了”的题，英语包没有“关系变了”的题，所以这些选项在对应的包里不出现。
+- 第 3 步（自己写）不能录音，只能打字。检查只看词：要求的形式、一个线索词、不该出现的形式、成人版两句以上。“紧跟在后面”的检查不允许中间插副词（Je sais bien nager 不通过）；英语的 -ing 检查会被 morning、something 这类词骗过。页面不判断意思，结果记为自评。
+- “按习惯选”的提示是简化的：同一对里连续三题第一次都选同一个形式、且其中有错，就提示；没有按该形式在题目中的占比计算正确率。
+- 对抗题没有到三分之一：每个包 18 题里有 4–5 道“线索词指向另一边”的题，没有专门做去掉线索词的版本。
+- 提示撤除只做了一级：同一对连着四题第一次就选对后，不再给“最小对比”；提示 1、2 一直在。
+- 儿童版只有法语的 tu / vous 和英语的一般现在时／现在进行时；西班牙语包没有儿童内容（这几组对立画不出来）。儿童版没有第 2 步；图是简单的手写 SVG 人物。儿童版的模式按钮编号是 1、3、4。
+- 手机上只有形式按钮那一行固定在底部；Tab 在多个高亮之间切换没有做（每题只有一处高亮）。
+- 首次选择、改选和自造句只保留在当前页面的会话里和证据事件里，刷新后不保留。
+- age-design.json 里还没有这个积木的条目，所以页面上的“这一版和其他年龄的版本有什么不同”面板不出现；建议的条目写在本文件的 ageDesign 里。
+
+待母语教师核对：
+
+- es：casado / soltero 用 ser 还是 estar（没有放进练习，导致第 2 步没有“没有实际差别”一类）。
+- es：La sopa está muy rica / es muy rica（没有放进练习）。
+- es：Está de camarera、está malo（= 生病，西班牙口语）、Voy para el parque、Este verano Elena es camarera 是否自然。
+- es：Estudio español por trabajar en Chile 被说明为合语法、表示原因，请确认。
+- fr：C'est ma prof 一题把 Elle est ma prof 判为“这里不能这样说”，是 A1 层面的简化。
+- fr：Je sais la réponse = Je connais la réponse 作为“没有实际差别”的题。
+- fr：儿童版的句子 Vous avez un crayon rouge ? / Comment vous vous appelez ?（口语语序）对孩子是否自然；对奶奶用 tu 的题目表述。
+- fr：C'est bon / Il est bon、Je sais cette chanson 没有放进练习。
+- en：Would you like some / any tea?、It'll rain（看着乌云）、This week Tom walks to work、Do you have some brothers or sisters? 的处理方式。
+- 三个包里所有情境、句子和中英文说明都是编写者自己写的，还没有母语教师核对。
+
+## aspect-timeline（时间轴上的时与体）
+
+没做到契约的地方：
+
+- 没有拖动和拉伸：事件不是可拖的区间块，而是给每个动词选一种形状（点、一整段、正在其中、一次又一次、已结束的时间、包括现在的时间、持续到现在），再选两件事的关系；页面按选择重画时间轴。契约里的 ←/→、Shift+←/→、R 键和触屏手势都没有
+- 参照时刻线不能拖：成人版在“落在中间”的图上画出 R，青少年版用第 2 级提示才画
+- “选好形式后再改轴，形式被标出对不上”没有做：图锁定以后不能改，只能整题重做（记为重试）
+- 选了另一个形式时页面会重画它描述的图并排显示，但因为每题在上下文里只有一个说得通的答案，这个选择仍记为错；契约里“不判错”只在第二步的“换形式以后什么变了”里体现
+- 多事件叙述（三到五件事、讲述顺序和发生顺序交叉）没有做：每题一到两个动词
+- 第 2 步的锁定类别（在进行／完成且结果还在／经历／状态变化／即将发生）没有做，换成了每题三个写好的“什么变了”选项
+- 第 3 步页面不判断句子：学习者自己说用的是哪个形式，页面只核对它和图是否一致、是否用了两种图，另按词尾给一句可能出错的提醒；全部记为自评
+- 儿童版用三张图片卡（一下子／正在那样／一次又一次）代替契约里的三格连环画（开始做／正在做／做完了），因为这里练的是过去时的对立；图片是通用的，不是每句一张图
+- 过去完成时、现在完成进行时、将来完成时、中文和日语的体标记都没有数据包；英语包只有两组对立
+- 页面没有用 blueprint/image-brief.js：图全部是页面按形状画的 SVG，没有需要图像模型生成的图
+- 年龄说明面板要等 age-design.json 里有 aspect-timeline 一条才会显示（建议的内容在本文件的 ageDesign 里）
+
+待母语教师核对：
+
+- es：“那段时间结束了没有”这一部分按西班牙中部的标准判：f01（Hoy me he levantado）、f04（Ella ha estado en más de treinta países）、f05（Siempre he vivido en este barrio）里的 indefinido 在拉丁美洲是平常说法；页面只在反馈和规则卡里说明，请确认这样处理是否合适
+- es：a03：Él vivió en Buenos Aires diez años, de 1980 a 1990，把 vivía 判为和上下文对不上
+- es：a04：Ayer entré en la cocina… La ventana estaba abierta y hacía mucho frío，把 estuvo／hizo 判为对不上
+- es：a01：上文用 timbre，句子里用 llamar a la puerta，是否自然
+- es：a06：把 tuve ocho años 说成“这里不说”；口语里 cuando tuve X años（满 X 岁时）有人用，所以没有拿它出“换形式”的题
+- es：r01：Cuando llegué a casa, mis padres cenaron 读作“我到家以后他们才吃”
+- es：r02：Antes fui al gimnasio los lunes 判为对不上；r03：trabajaba cuarenta años 判为对不上
+- es：没有放进练习的句子（两种形式都说得通，或者图不好画）：El año pasado fui tres veces al teatro（数得出次数的重复）；Mientras yo preparaba／preparé la cena…；Ayer hizo／hacía mucho frío（没有场景时）；La semana pasada fui／iba al gimnasio todos los días
+- es：语音由浏览器合成（es-ES），没有检查读音
+- fr：a15：Elle est née en 1975，把 naissait 判为对不上；文学和新闻里有叙事性的 imparfait（En 1802 naissait Victor Hugo），超出 A2，请确认可以这样处理
+- fr：a03：Il a habité à Montréal pendant dix ans, de 1980 à 1990，把 habitait 判为对不上；a10：il révisait tout l'après-midi, de trois heures à huit heures 判为对不上
+- fr：a13：Elle avait les cheveux courts et elle portait des lunettes，把 a eu／a porté 判为对不上
+- fr：a04：La fenêtre était ouverte et il faisait très froid，把 a été／a fait 判为对不上
+- fr：a14：Avant, il buvait beaucoup de café. L'année dernière, il a arrêté：arrêter 不带宾语是否自然
+- fr：r01：Quand je suis arrivé, mes parents ont dîné 读作“我到了以后他们才吃”
+- fr：r04：Quand j'ai vu le chien, j'avais peur 读作“看见狗的时候本来就在害怕”
+- fr：r05：Quand j'ai eu dix-huit ans, j'ai passé mon permis 读作“一满十八岁就去考了驾照”；passer son permis 是“参加考试”
+- fr：没有放进练习的句子（两种形式都说得通）：Soudain, le téléphone sonnait（叙事性 imparfait）；Mon fils a été／était malade；Il a fait／faisait beau（没有场景时）
+- fr：语音由浏览器合成（fr-FR），没有检查读音
+- en：a06：He lived in Montreal for ten years, from 1980 to 1990，把 was living 判为对不上
+- en：a05：At eleven o'clock last night I was sleeping，把 slept 判为对不上
+- en：a02：When I was a child, I walked to school every day，把 was walking 判为对不上（临时性的习惯可以用进行时，这里是整个童年）
+- en：f02／f03：She has visited／He visited more than thirty countries，靠上文（还在旅行／已经去世）决定
+- en：f04：B: Yes, I have. I went there in 2019，把 have been 判为对不上
+- en：r05：I already ate 按美式用法说明，判为“图一样”
+- en：没有放进练习的句子（两种形式都自然，或者是变体差别）：I studied／was studying all afternoon；I've lost／I lost my keys；I played／was playing football every Saturday
+- en：语音由浏览器合成（en-US），没有检查读音

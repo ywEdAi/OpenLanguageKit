@@ -22,10 +22,10 @@
 | 语境猜词与查跳 `prim:context-guess` | 词汇与语块 | 有英语实现 | c26, c27 | 2 / 0 | 1 / 1 | 2 / 4 | 0 / 3 | 1 / 3 |
 | 意义靠形式 `prim:form-for-meaning` | 语法形式 | 有英语实现 | c13 | 9 / 30 | 21 / 23 | 19 / 8 | 15 / 14 | 9 / 14 |
 | 变形规则用于新词 `prim:paradigm-apply` | 语法形式 | 部分实现 | `ja-paradigm-apply-masu`, `ja-paradigm-apply-te`, `ja-paradigm-apply-ta`, `ja-paradigm-apply-nai`, `ja-paradigm-apply-adj`, `en-paradigm-apply-plural`, `en-paradigm-apply-third`, `en-paradigm-apply-past`, `en-paradigm-apply-ing`, `en-paradigm-apply-comp`, `en-paradigm-apply-wug`, `zh-paradigm-apply-vredup`, `zh-paradigm-apply-aredup`, `zh-paradigm-apply-anota`, `es-paradigm-apply-present`, `es-paradigm-apply-stem`, `es-paradigm-apply-plural`, `es-paradigm-apply-fem`, `fr-paradigm-apply-nous`, `fr-paradigm-apply-pp`, `fr-paradigm-apply-plural`, `fr-paradigm-apply-fem` | 24 / 14 | 60 / 28 | 3 / 2 | 11 / 10 | 8 / 8 |
-| 对立形式按意图选择 `prim:choose-by-intent` | 语法形式 | 有英语实现 | c14, c15, c20 | 51 / 29 | 61 / 47 | 28 / 22 | 9 / 2 | 8 / 8 |
+| 对立形式按意图选择 `prim:choose-by-intent` | 语法形式 | 部分实现 | c14, c15, c20, `en-choose-by-intent`, `es-choose-by-intent`, `fr-choose-by-intent` | 51 / 29 | 61 / 47 | 28 / 22 | 9 / 2 | 8 / 8 |
 | 语序槽位 `prim:slot-order` | 语法形式 | 部分实现 | `en-slot-order`, `ja-slot-order`, `zh-slot-order`, `es-slot-order`, `fr-slot-order` | 7 / 3 | 10 / 2 | 16 / 6 | 3 / 5 | 6 / 2 |
 | 格与语义角色标记 `prim:role-marking` | 语法形式 | 部分实现 | `en-role-marking`, `ja-role-marking`, `zh-role-marking` | 2 / 1 | 19 / 14 | 7 / 3 | 4 / 1 | 2 / 1 |
-| 时间轴上的时与体 `prim:aspect-timeline` | 语法形式 | 部分实现 | c35 | 12 / 17 | 12 / 21 | 7 / 8 | 7 / 4 | 9 / 1 |
+| 时间轴上的时与体 `prim:aspect-timeline` | 语法形式 | 部分实现 | c35, `es-aspect-timeline`, `fr-aspect-timeline`, `en-aspect-timeline` | 12 / 17 | 12 / 21 | 7 / 8 | 7 / 4 | 9 / 1 |
 | 修饰挂在哪儿 `prim:attach-position` | 语法形式 | 有英语实现 | c18, c21 | 9 / 3 | 6 / 2 | 2 / 1 | 1 / 1 | 3 / 0 |
 | 句子组合与拆分 `prim:combine-unpack` | 句子与篇章 | 有英语实现 | c16, c19, c44, c59 | 13 / 9 | 5 / 8 | 8 / 6 | 4 / 3 | 6 / 4 |
 | 削到主干 `prim:strip-skeleton` | 句子与篇章 | 有英语实现 | c22, c29, c30 | 5 / 4 | 2 / 5 | 3 / 3 | 0 / 0 | 0 / 0 |
@@ -39,11 +39,11 @@
 | 交际回合与分支 `prim:exchange-script` | 交际与得体 | 部分实现 | `en-exchange-script`, `ja-exchange-script`, `zh-exchange-script`, `es-exchange-script`, `fr-exchange-script` | 34 / 19 | 36 / 24 | 16 / 11 | 15 / 10 | 17 / 12 |
 | 语域与礼貌校准 `prim:register-calibrate` | 交际与得体 | 部分实现 | c17, c42 | 16 / 31 | 17 / 30 | 5 / 17 | 3 / 6 | 4 / 9 |
 | 信息差提问 `prim:info-gap` | 交际与得体 | 有英语实现 | c58 | 3 / 16 | 0 / 6 | 1 / 4 | 5 / 14 | 7 / 16 |
-| 文化情境判读 `prim:culture-incident` | 交际与得体 | 部分实现 | `en-culture-incident`, `ja-culture-incident`, `zh-culture-incident` | 2 / 4 | 3 / 14 | 2 / 4 | 6 / 3 | 2 / 1 |
+| 文化情境判读 `prim:culture-incident` | 交际与得体 | 部分实现 | `en-culture-incident`, `ja-culture-incident`, `zh-culture-incident`, `es-culture-incident`, `fr-culture-incident` | 2 / 4 | 3 / 14 | 2 / 4 | 6 / 3 | 2 / 1 |
 | 先写再对照 `prim:attempt-then-compare` | 产出与修改 | 有英语实现 | c37 | 2 / 14 | 4 / 6 | 0 / 6 | 1 / 4 | 0 / 5 |
 | 一次改一类 `prim:one-fix-revision` | 产出与修改 | 有英语实现 | c36, c40 | 2 / 6 | 0 / 5 | 1 / 5 | 3 / 2 | 1 / 2 |
 | 看图描述与核对 `prim:picture-describe` | 产出与修改 | 部分实现 | `en-picture-talk`, `zh-picture-talk`, `es-picture-talk`, `fr-picture-talk` | 5 / 9 | 2 / 2 | 3 / 2 | 8 / 12 | 7 / 11 |
-| 排序与复述 `prim:sequence-retell` | 产出与修改 | 部分实现 | `en-story-frames`, `zh-story-frames` | 3 / 3 | 4 / 1 | 4 / 1 | 3 / 3 | 4 / 4 |
+| 排序与复述 `prim:sequence-retell` | 产出与修改 | 部分实现 | `en-story-frames`, `zh-story-frames`, `es-story-frames`, `fr-story-frames` | 3 / 3 | 4 / 1 | 4 / 1 | 3 / 3 | 4 / 4 |
 | 扩展成段 `prim:grow-text` | 产出与修改 | 有英语实现 | c38, c46, c39, c45 | 6 / 6 | 1 / 5 | 1 / 3 | 1 / 2 | 3 / 4 |
 | 换个情境再用 `prim:carry-across` | 迁移 | 有英语实现 | c57 | 2 / 1 | 6 / 2 | 0 / 4 | 0 / 2 | 3 / 3 |
 | 真实单据扫读 `prim:real-document-scan` | 迁移 | 部分实现 | `en-real-document-scan`, `ja-real-document-scan`, `zh-real-document-scan`, `es-real-document-scan`, `fr-real-document-scan` | 5 / 5 | 4 / 12 | 2 / 3 | 4 / 7 | 11 / 12 |
@@ -56,12 +56,12 @@
 | 同形异义核对 `prim:false-friend-check` | 词汇与语块 | 部分实现 | `ja-false-friend-check`, `en-false-friend-check`, `es-false-friend-check`, `fr-false-friend-check` | 1 / 0 | 2 / 9 | 0 / 0 | 2 / 1 | 2 / 3 |
 | 翻译与中介对齐 `prim:cross-language-align` | 迁移 | 部分实现 | `en-cross-language-align`, `zh-cross-language-align`, `ja-cross-language-align` | 1 / 0 | 1 / 0 | 2 / 0 | 1 / 5 | 0 / 0 |
 | 数位体系转换 `prim:number-system-map` | 词汇与语块 | 部分实现 | `en-number-system-map`, `zh-number-system-map` | 1 / 1 | 0 / 0 | 1 / 0 | 1 / 1 | 1 / 1 |
-| 变体对照 `prim:variety-map` | 交际与得体 | 部分实现 | `en-variety-map`, `ja-variety-map`, `zh-variety-map` | 1 / 1 | 2 / 1 | 1 / 0 | 4 / 5 | 1 / 0 |
+| 变体对照 `prim:variety-map` | 交际与得体 | 部分实现 | `en-variety-map`, `ja-variety-map`, `zh-variety-map`, `es-variety-map`, `fr-variety-map` | 1 / 1 | 2 / 1 | 1 / 0 | 4 / 5 | 1 / 0 |
 | 字面与言外之意 `prim:figurative-decode` | 句子与篇章 | 部分实现 | `en-figurative-decode`, `zh-figurative-decode`, `ja-figurative-decode` | 2 / 2 | 2 / 1 | 4 / 0 | 0 / 0 | 0 / 0 |
 | 词典义项选择 `prim:entry-sense-pick` | 词汇与语块 | 部分实现 | `en-entry-sense-pick`, `zh-entry-sense-pick` | 1 / 0 | 0 / 0 | 0 / 1 | 1 / 0 | 0 / 0 |
 | 输入法转换 `prim:ime-convert` | 文字与解码 | 部分实现 | `ja-ime-convert`, `zh-ime-convert` | 0 / 0 | 1 / 0 | 0 / 1 | 0 / 0 | 0 / 0 |
-| 会话修复与接应 `prim:repair-and-backchannel` | 交际与得体 | 部分实现 | `en-repair-and-backchannel`, `ja-repair-and-backchannel`, `zh-repair-and-backchannel` | 4 / 0 | 2 / 0 | 2 / 0 | 2 / 2 | 4 / 0 |
-| 按真实格式填写 `prim:template-write` | 产出与修改 | 部分实现 | `en-template-write`, `ja-template-write`, `zh-template-write` | 2 / 0 | 2 / 0 | 2 / 0 | 2 / 4 | 5 / 2 |
+| 会话修复与接应 `prim:repair-and-backchannel` | 交际与得体 | 部分实现 | `en-repair-and-backchannel`, `ja-repair-and-backchannel`, `zh-repair-and-backchannel`, `es-repair-and-backchannel`, `fr-repair-and-backchannel` | 4 / 0 | 2 / 0 | 2 / 0 | 2 / 2 | 4 / 0 |
+| 按真实格式填写 `prim:template-write` | 产出与修改 | 部分实现 | `en-template-write`, `ja-template-write`, `zh-template-write`, `es-template-write`, `fr-template-write` | 2 / 0 | 2 / 0 | 2 / 0 | 2 / 4 | 5 / 2 |
 
 ## 缺口：主要原语还没有任何实现的知识点
 

@@ -1,7 +1,7 @@
 /* Blueprint planner: a learner profile -> a course plan an app can be built from.
  * Runs in the browser (index.html) and in Node (blueprint/plan.js); both produce the same blueprint.
  *
- *   const planner = KTPlanner({ curriculum, primitives, catalog, science, profiles });
+ *   const planner = KTPlanner({ curriculum, primitives, catalog, science, profiles });   // optional: catalogEn, primitivesEn
  *   planner.rankTracks({ lang: 'ja', age: '8-12', start: 'zero' })
  *   planner.diagnosis('ja', 'ja-hobby')                 // can-do probes per stage (self-report, not a test)
  *   planner.plan({ lang, track, age, who, startStage, minutesPerDay, daysPerWeek, device, theme, outLang })
@@ -38,6 +38,8 @@
     var SCI = o.science || { families: {}, planning: [], nodes: {} };
     var PROFILES = o.profiles || {};
     var PRIM = {}; P.primitives.forEach(function (p) { PRIM[p.id] = p; });
+    // Optional English contracts (window.PRIMITIVES_EN from dist/primitives-en.js): used for the contract fields of an English plan.
+    var PRIM_EN = (o.primitivesEn && o.primitivesEn.primitives) || {};
     var AGEB_ZH = P.ageBands || { bands: [], variants: {}, dimensionLabels: {} };
     var AGEB_EN = P.ageBandsEn || AGEB_ZH;   // English age data, bundled by curriculum/build.py; falls back to the Chinese
     var CAT_EN = o.catalogEn || CAT;         // a catalog built with lang: 'en', for English page titles
@@ -190,19 +192,22 @@
       });
 
       var prims = Object.keys(primUse).map(function (id) {
-        var p = PRIM[id], u = primUse[id];
-        return { id: id, name: primName(p, ol), nameEn: p.nameEn, family: p.family, familyLabel: familyLabel(p.family, ol), oneLine: primOneLine(p, ol), status: p.status,
+        var u = primUse[id], p0 = PRIM[id];
+        var p = en && PRIM_EN[id] ? PRIM_EN[id] : p0;   // contract text; ids, status and implementations always come from p0
+        return { id: id, name: primName(p0, ol), nameEn: p0.nameEn, family: p0.family, familyLabel: familyLabel(p0.family, ol), oneLine: primOneLine(p0, ol), status: p0.status,
           kcCount: u.n, kcsWithPage: u.ready, firstUsedAtStep: u.first,
           difficulty: p.difficulty, object: p.object, requires: p.requires, learnerAction: p.learnerAction, systemResponse: p.systemResponse,
           ui: p.ui, check: p.check, evidence: p.evidence, scaffold: p.scaffold, reverseHalf: p.reverseHalf,
-          implementations: p.implementations || [], ageVariant: ageVariant(id, band && band.id, ol) };
+          implementations: p0.implementations || [], ageVariant: ageVariant(id, band && band.id, ol) };
       }).sort(function (a, b) { return b.kcCount - a.kcCount; });
 
       var all = steps.map(function (s) { return kc[s.kc.id]; });
       var families = {}; prims.forEach(function (p) { families[p.family] = 1; });
+      // English plans read the English edition of the links (science.js: KT_SCIENCE.en); without it, the Chinese.
+      var S = en && SCI.en ? SCI.en : SCI;
       var science = Object.keys(families).map(function (f) {
-        return { family: f, label: familyLabel(f, ol), references: (SCI.families[f] || []).map(function (r) {
-          var n = SCI.nodes[r.ped] || {}; return { id: r.ped, label: n.label, evidenceStatus: n.evidenceStatus, why: r.note, limitation: n.limitation };
+        return { family: f, label: familyLabel(f, ol), references: (S.families[f] || []).map(function (r) {
+          var n = S.nodes[r.ped] || {}; return { id: r.ped, label: n.label, evidenceStatus: n.evidenceStatus, why: r.note, limitation: n.limitation };
         }) };
       });
 
@@ -235,7 +240,7 @@
           stages: api.diagnosis(lang, t.id).filter(function (s) { return s.stage >= startStage; }) },
         science: { basis: SCI.basis || 'design_inference', note: T('这些是设计所依据的研究想法，不表示这门课的效果已经验证。引用前先读 pedagogy/graph.json 里对应节点的 evidenceStatus 和 limitations。',
           'These are the research ideas the design leans on. They do not show that this course has been tested and works. Before citing one, read the evidenceStatus and limitations of its node in pedagogy/graph.json.'),
-          families: science, planning: (SCI.planning || []).map(function (r) { var n = SCI.nodes[r.ped] || {}; return { rule: r.rule, id: r.ped, label: n.label, evidenceStatus: n.evidenceStatus, why: r.note }; }) },
+          families: science, planning: (S.planning || []).map(function (r) { var n = S.nodes[r.ped] || {}; return { rule: r.rule, id: r.ped, label: n.label, evidenceStatus: n.evidenceStatus, why: r.note }; }) },
         invariants: en ? INVARIANTS_EN : INVARIANTS,
         readNext: en ? ['BLUEPRINT.en.md', 'curriculum/SCHEMA.en.md', 'curriculum/' + lang + '/graph.json', 'curriculum/primitives/README.en.md', 'curriculum/primitives/primitives.json', 'blocks/README.en.md', 'blocks/registry.js', 'pedagogy/graph.json']
           : ['BLUEPRINT.md', 'curriculum/SCHEMA.md', 'curriculum/' + lang + '/graph.json', 'curriculum/primitives/README.md', 'curriculum/primitives/primitives.json', 'blocks/README.md', 'blocks/registry.js', 'pedagogy/graph.json']

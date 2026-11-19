@@ -13,12 +13,12 @@ The look, the story, the device and the game mechanics are yours to design. The 
 | Pedagogical primitives | How one kind of thing is taught: object, learner action, system response, check, evidence, limits | `curriculum/primitives/primitives.json` | `curriculum/primitives/README.md` |
 | Bindings | Which primitive each KC uses, and what exactly is compared or checked this time | `primitives[]` on every KC in `graph.json` | — |
 | Blocks | Finished, embeddable pages for script and sound systems; one engine, one data pack per language | `blocks/` | `blocks/README.md`, `blocks/registry.js` |
-| Learning sciences | Which research idea a design choice leans on, with evidence status and limits | `pedagogy/graph.json`, `blueprint/science-links.json` | `pedagogy/README.md` |
+| Learning sciences | Which research idea a design choice leans on, with evidence status and limits | `pedagogy/graph.json`, `blueprint/science-links.json` (English wording, incl. node labels: `blueprint/science-links.en.json`) | `pedagogy/README.md` |
 | Blueprint | All of the above selected and scheduled for one learner | `node blueprint/plan.js` | this file |
 
 Everything is plain JSON, Python 3 standard library and dependency-free JavaScript. User-facing text is Chinese; examples are in the target language with a Chinese gloss (`{zh, reading, en}` for Chinese as a second language).
 
-Numbers at the time of writing: 1,292 KCs (en 353, ja 386, zh 211, es 159, fr 183; Spanish and French cover A1–A2 and are explained in English), 20 tracks, 56 primitives with age variants for three bands, 32 block engines with 106 data packs (Spanish and French have 15 packs on eight engines). Run the commands; do not quote these numbers from memory.
+Numbers at the time of writing: 1,292 KCs (en 353, ja 386, zh 211, es 159, fr 183; Spanish and French cover A1–A2 and are explained in English), 20 tracks, 56 primitives with age variants for three bands, 34 block engines with 122 data packs (Spanish and French have 29 packs on fifteen engines). Run the commands; do not quote these numbers from memory.
 
 ## 2. From a one-line request to a blueprint
 

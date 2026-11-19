@@ -91,12 +91,16 @@
     { id: 'none', zh: '其实没问题', en: 'Nothing was wrong' }
   ];
   function catName(id) { var c = (child() ? CHILD_CATS : CATS).filter(function (x) { return x.id === id; })[0] || CATS.filter(function (x) { return x.id === id; })[0]; return c ? L(c.zh, c.en) : id; }
-  var B = null;
-  function child() { return B && B.variant === 'child'; }
+  var B = null, hasChild = true;
+  function child() { return hasChild && B && B.variant === 'child'; }
 
   function start(pack) {
     B = KTBlock.init({ id: 'culture-incident', primitive: 'prim:culture-incident', title: T(pack, 'title'), set: pack.id });
     document.title = T(pack, 'title') + ' · Incident';
+    // a pack without child incidents (e.g. culture-incident-es / -fr) hides the child switch and falls back to the standard version
+    hasChild = pack.incidents.some(function (x) { return x.child; });
+    var childFallback = B.variant === 'child' && !hasChild;
+    if (childFallback) { B.variant = 'adult'; document.documentElement.dataset.variant = 'adult'; }
     var modes = [{ id: 'spot', label: L('1 找问题点', '1 Find the moment') }, { id: 'why', label: L('2 判读原因', '2 Work out why') }, { id: 'rewrite', label: L('3 改写', '3 Rewrite') }];
     function list() {
       var l = pack.incidents.filter(function (x) { return child() ? x.child : !x.child; });
@@ -107,13 +111,13 @@
     var focus = params.get('focus');
     var fi = list().map(function (x) { return x.id; }).indexOf(focus); if (fi >= 0) st.idx = fi;
     function rec(id) { return st.rec[id] || (st.rec[id] = { pick: null, expl: '', locked: false, now: '', cat: null, revealed: false, rw: '', rwPick: null, featSeen: false }); }
-    var ui = KTBlock.chrome(B, { title: T(pack, 'title'), subtitle: T(pack, 'subtitle'), modes: modes, mode: st.mode,
+    var ui = KTBlock.chrome(B, { title: T(pack, 'title'), subtitle: T(pack, 'subtitle'), modes: modes, mode: st.mode, childSwitch: hasChild,
       onMode: function (m) { st.mode = m; ui.setMode(m); B.emit('view', { mode: m, incident: cur().id }); render(); },
       onVariant: function () { st.idx = 0; render(); } });
     var bar = h('div', { class: 'kb-bar' });
     var mainCol = h('div', { class: 'ci-main' });
     var side = h('aside', { class: 'ci-side' });
-    document.getElementById('app').append(ui.header, h('main', { class: 'kb-main' }, [bar, h('div', { class: 'ci-layout' }, [mainCol, side])]), ui.drawer);
+    document.getElementById('app').append(ui.header, h('main', { class: 'kb-main' }, [childFallback ? h('p', { class: 'kb-note', role: 'status', text: L('这一组还没有儿童版，现在显示的是标准版。', 'This set has no child version yet; this is the standard version.') }) : null, bar, h('div', { class: 'ci-layout' }, [mainCol, side])]), ui.drawer);
     function cur() { var l = list(); if (st.idx >= l.length) st.idx = 0; return l[st.idx]; }
     B.emit('view', { mode: st.mode, set: pack.id, incident: cur().id });
     function speak(t) { if (t) B.speak(t, pack.speech); }

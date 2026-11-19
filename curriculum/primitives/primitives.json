@@ -2700,7 +2700,7 @@
    "name": "对立形式按意图选择",
    "nameEn": "Choosing between contrasting forms",
    "oneLine": "同一情境给出一组对立形式，学习者按想表达的意思选，并看到另一种选择会改变什么",
-   "status": "implemented-en",
+   "status": "partial",
    "difficulty": "规则背得出，到了具体语境却按感觉选形式：现在完成和一般过去混用、a/the 凭感觉、は和が只记住“主语用は”、了和过分不清。学习者缺的不是规则本身，而是“我想表达的是哪一种意思”这个决定。",
    "object": "一个固定的小语境（两三句对话或一段叙述），其中一个位置可以填入对立集合里的任一形式",
    "requires": "已能认出对立集合里每个形式的基本形态（见 prim:form-for-meaning）；不会认形式时先退回去",
@@ -2831,6 +2831,24 @@
      "asset": "c20-why-passive",
      "repo": "edu-ai-builders/language-learning-asset-library",
      "language": "en"
+    },
+    {
+     "artifact": "en-choose-by-intent",
+     "repo": "KnowledgeTraceGraph/blocks",
+     "language": "en",
+     "note": "每对 6 题，另有 6 道换形式题、5 道反过来读、3 个自己写的题目。儿童版只有一般现在时／现在进行时（三组图）。kt:en-future-prediction 只有两题（看着乌云预测、凭看法预测时两者可互换）。用 focus=will-goingto／some-any／simple-continuous 只练一对。"
+    },
+    {
+     "artifact": "es-choose-by-intent",
+     "repo": "KnowledgeTraceGraph/blocks",
+     "language": "es",
+     "note": "ser / estar 7 题（含 listo、aburrido 两个变义形容词、活动地点用 ser、暂时的职业用 ser），por / para 6 题，hay / está 5 题；另有 6 道换形式题、5 道反过来读、4 个自己写的题目。没有儿童版。第 2 步没有“没有实际差别”这一类（见 review）。por / para 只有基本用法：原因、道谢、价钱、经过；目的、给谁、期限。还没有母语教师核对。"
+    },
+    {
+     "artifact": "fr-choose-by-intent",
+     "repo": "KnowledgeTraceGraph/blocks",
+     "language": "fr",
+     "note": "每对 6 题，另有 6 道换形式题、5 道反过来读、3 个自己写的题目。儿童版只有 tu / vous（三组图）。kt:fr-g-modals 只练到 savoir + 动词原形（学会的本领，和 pouvoir 的区别只在一题里提到）；savoir / connaître 在课程里没有单独的知识点。passé composé 用 avoir 还是 être 是形式规则，没有收入。还没有母语教师核对。"
     }
    ]
   },
@@ -3320,6 +3338,24 @@
      "repo": "edu-ai-builders/language-learning-asset-library",
      "language": "en",
      "note": "阅读方向的局部实现：叙述中的时态换挡，不含时间轴操作"
+    },
+    {
+     "artifact": "es-aspect-timeline",
+     "repo": "KnowledgeTraceGraph/blocks",
+     "language": "es",
+     "note": "16 题加 7 道反向题。perfecto／indefinido 这一部分按西班牙中部的标准判，每题上方都写明；拉美用法只在反馈里说明。用 focus=aspect 或 focus=frame 只练一部分。只练在两种形式之间选，不练变位（那是 paradigm-apply）；复杂叙述里的对比（B1）和 ya／todavía no 没有做。"
+    },
+    {
+     "artifact": "fr-aspect-timeline",
+     "repo": "KnowledgeTraceGraph/blocks",
+     "language": "fr",
+     "note": "15 题加 7 道反向题。只练在两种形式之间选，不练 imparfait 的构成和 avoir／être 的选择；整段叙述（récit）没有做，每题只有一两个动词。"
+    },
+    {
+     "artifact": "en-aspect-timeline",
+     "repo": "KnowledgeTraceGraph/blocks",
+     "language": "en",
+     "note": "小包：13 题加 6 道反向题。过去完成时、现在完成进行时、将来完成时和 used to／would 没有做；for／since 只出现在一题和一道反向题里。"
     }
    ]
   },
@@ -5566,6 +5602,18 @@
      "repo": "KnowledgeTraceGraph/blocks",
      "language": "zh",
      "note": "6 个事件＋1 个儿童版：“改天请你吃饭”后追问时间、被夸后自夸、“清明节快乐”、叫服务员“小姐”（含地区差异）、给爷爷送钟、“不了，我今天带饭了”（没有文化误会）；儿童版：直接叫老师的名字。"
+    },
+    {
+     "artifact": "es-culture-incident",
+     "repo": "KnowledgeTraceGraph/blocks",
+     "language": "es",
+     "note": "6 个事件，五类各至少一个；没有儿童版；只写西班牙的场合，拉美的差别只在说明里；primitive-map 里“有人打喷嚏、同事升职”和 kt:es-cult-society-arts 没有做；全部未经母语教师核对"
+    },
+    {
+     "artifact": "fr-culture-incident",
+     "repo": "KnowledgeTraceGraph/blocks",
+     "language": "fr",
+     "note": "6 个事件，五类各至少一个；没有儿童版；只写法国；primitive-map 里“带菊花去吃晚饭”没有做（不是哪一句话的问题，积木的五个类别放不进去）；全部未经母语教师核对"
     }
    ]
   },
@@ -6193,6 +6241,18 @@
      "repo": "KnowledgeTraceGraph/blocks",
      "language": "zh",
      "note": "同一组画换中文数据包：然后／接着／最后、已发生的事不用“再”、原来……早就……了；局限同上"
+    },
+    {
+     "artifact": "es-story-frames",
+     "repo": "KnowledgeTraceGraph/blocks",
+     "language": "es",
+     "note": "只有一个故事，沿用英语包的六幅画；第三人称小故事，不是学习者自己的经历。页面只核对连接词和几种固定错法，不判断 indefinido／imperfecto 选得对不对；补叙用时间词 La noche anterior 代替过去完成时，待母语教师确认。口头复述是自评。"
+    },
+    {
+     "artifact": "fr-story-frames",
+     "repo": "KnowledgeTraceGraph/blocks",
+     "language": "fr",
+     "note": "只有一个故事，沿用英语包的六幅画；第三人称小故事，不是学习者自己的经历。页面只核对连接词和几种固定错法，不判断 passé composé／imparfait 选得对不对；补叙用时间词 La nuit d'avant 代替愈过去时，待母语教师确认。口头复述是自评。"
     }
    ]
   },
@@ -8294,6 +8354,18 @@
      "repo": "KnowledgeTraceGraph/blocks",
      "language": "zh",
      "note": "两个对照组，用 group=script 或 group=terms 打开。简繁组 17 张卡，含 頭發、皇後、天気 三个“看似变体其实是错误”；一对多的字（发／髮／發、后／後、干／乾／幹）在转换题里成对出现。用语组 18 张卡，台湾说法用简体写，只能按用词判断。没有方言（粤语等）听辨。"
+    },
+    {
+     "artifact": "es-variety-map",
+     "repo": "KnowledgeTraceGraph/blocks",
+     "language": "es",
+     "note": "只做了“今天的事用哪种时态”和一组用词（手机、电脑、接电话、vosotros／ustedes、果汁、车票）；口音（seseo、yeísmo）、voseo、coche／carro／auto、各国习俗对照没有做；地区分布按“西班牙／拉丁美洲”两列简化，未经母语教师核对。"
+    },
+    {
+     "artifact": "fr-variety-map",
+     "repo": "KnowledgeTraceGraph/blocks",
+     "language": "fr",
+     "note": "只做了数字（septante／nonante／huitante）、三餐名称和几个魁北克用词，只要求认出来，改写一律改回法国说法；没有地图、口音、非洲法语，魁北克多用 tu 也没有做；三餐一组把比利时、瑞士、魁北克并成一列，未经母语教师核对。"
     }
    ]
   },
@@ -8927,6 +8999,18 @@
      "repo": "KnowledgeTraceGraph/blocks",
      "language": "zh",
      "note": "火车站买票（太快、靠窗、十四/四十）、社团讨论（我插一句、你的意思是……吗、拉回话题、日期复述）、报修空调（第 3 步）、美术课（儿童版）；6 段“对方的嗯”。"
+    },
+    {
+     "artifact": "es-repair-and-backchannel",
+     "repo": "KnowledgeTraceGraph/blocks",
+     "language": "es",
+     "note": "两段对话加一段第 3 步对话，没有儿童版；页面不听学习者说话，听故事时的反应只能从三句预写的话里选；kt:es-fn-telephone 的电话套语没有练；tú／usted 的选择、Vale／Ya 这类接应语的含义未经母语教师核对。"
+    },
+    {
+     "artifact": "fr-repair-and-backchannel",
+     "repo": "KnowledgeTraceGraph/blocks",
+     "language": "fr",
+     "note": "两段对话加一段第 3 步对话，没有儿童版；“请对方说具体”（C'est-à-dire ?）借用“复述确认”这个动作，页面没有单独的动作；kt:fr-dis-interrupt 里按对象选正式程度（朋友／老师）没有做成对照；kt:fr-fn-telephone 的电话套语没有练；未经母语教师核对。"
     }
    ]
   },
@@ -9083,6 +9167,18 @@
      "repo": "KnowledgeTraceGraph/blocks",
      "language": "zh",
      "note": "kt:zh-skill-write-basic 只练到用汉字填表（字形只核对列出的几组），不练手写笔顺。"
+    },
+    {
+     "artifact": "es-template-write",
+     "repo": "KnowledgeTraceGraph/blocks",
+     "language": "es",
+     "note": "只核对词表里的套话（称呼、冒号、tú／usted、结尾、祝贺语），语法、重音符号和语气不判；没有表格类模板（A1 的个人信息、日期没有做）；婚礼、康复的贺卡没有做；没有儿童版；未经母语教师核对"
+    },
+    {
+     "artifact": "fr-template-write",
+     "repo": "KnowledgeTraceGraph/blocks",
+     "language": "fr",
+     "note": "只核对词表里的套话（称呼、tu／vous、结尾、est née、s'occuper de、时间），语法、重音符号和标点空格不判；纸质信件的版式和 Veuillez agréer… 全句没有做；生平卡只有一个虚构人物，性格一栏是自评；筹备表（tâche／qui／quand）做成了聊天消息；没有儿童版；未经母语教师核对"
     }
    ]
   }

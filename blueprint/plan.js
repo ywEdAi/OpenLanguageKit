@@ -32,9 +32,16 @@ for (let i = 0; i < argv.length; i++) {
   args[key] = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true;
 }
 
+// English contracts for English plans. The file also overlays window.PRIMITIVES when it finds one; hide it while
+// loading so the Chinese contracts (and Chinese output) stay as they are.
+{
+  const file = path.join(root, 'dist/primitives-en.js');
+  if (fs.existsSync(file)) { const keep = window.PRIMITIVES; window.PRIMITIVES = undefined; require(file); window.PRIMITIVES = keep; }
+}
+
 const catalog = KTCatalog({ primitives: window.PRIMITIVES, assets: window.ASSET_LIBRARY, registry: window.KT_REGISTRY, root: '' });
 const catalogEn = KTCatalog({ primitives: window.PRIMITIVES, assets: window.ASSET_LIBRARY, registry: window.KT_REGISTRY, root: '', lang: 'en' });
-const planner = KTPlanner({ curriculum: window.CURRICULUM, primitives: window.PRIMITIVES, catalog, catalogEn, science: window.KT_SCIENCE, profiles: window.KT_TRACK_PROFILES });
+const planner = KTPlanner({ curriculum: window.CURRICULUM, primitives: window.PRIMITIVES, catalog, catalogEn, primitivesEn: window.PRIMITIVES_EN, science: window.KT_SCIENCE, profiles: window.KT_TRACK_PROFILES });
 
 if (args['out-lang'] !== undefined && args['out-lang'] !== 'en' && args['out-lang'] !== 'zh') { console.error(`unknown --out-lang ${args['out-lang']}; use en or zh`); process.exit(1); }
 // Language of the messages below: --out-lang if given, else the course's default (zh when no course is named).

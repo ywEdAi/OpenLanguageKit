@@ -2310,7 +2310,7 @@
    "name": "Choosing between contrasting forms",
    "nameEn": "Choosing between contrasting forms",
    "oneLine": "One situation offers a set of contrasting forms. The learner chooses by the meaning they want to express and sees what the other choice would change",
-   "status": "implemented-en",
+   "status": "partial",
    "difficulty": "The learner can recite the rule but chooses the form by feel in a real context: mixing present perfect and simple past, choosing a/the by feel, remembering は and が only as \"は for the subject\", confusing 了 and 过. What the learner lacks is not the rule itself but the decision \"which meaning do I want to express?\".",
    "object": "A fixed small context (a two- or three-line dialogue or a short narration) in which one position can be filled by any form in the contrasting set",
    "requires": "Can already recognise the basic shape of every form in the contrasting set (see prim:form-for-meaning). If the learner cannot recognise the forms, go back first",

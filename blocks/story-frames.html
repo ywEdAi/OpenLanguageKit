@@ -115,11 +115,15 @@
   var app = document.getElementById('app');
   if (!entry.file) { app.textContent = tr('未知的数据包：', 'Unknown data pack: ') + setId; return; }
   if (entry.block !== 'story-frames') { app.textContent = tr('数据包 ' + setId + ' 属于积木 ' + entry.block + '，不能在连环画里打开。', 'Data pack ' + setId + ' belongs to the block ' + entry.block + ' and cannot be opened in story frames.'); return; }
-  var s = document.createElement('script');
-  s.src = entry.file;
-  s.onload = function () { start(KT_DATA[setId]); };
-  s.onerror = function () { app.textContent = tr('数据包加载失败：', 'Could not load the data pack: ') + entry.file; };
-  document.head.appendChild(s);
+  // A pack in its own file names the file that holds its story scene: registry packs[id].scenes (e.g. story-es reuses
+  // the rabbit story drawn in data/story-frames.js). That file is loaded first.
+  function load(src, then) {
+    var el = document.createElement('script'); el.src = src; el.onload = then;
+    el.onerror = function () { app.textContent = tr('数据包加载失败：', 'Could not load the data pack: ') + src; };
+    document.head.appendChild(el);
+  }
+  if (entry.scenes && entry.scenes !== entry.file) load(entry.scenes, function () { load(entry.file, function () { start(KT_DATA[setId]); }); });
+  else load(entry.file, function () { start(KT_DATA[setId]); });
 
   var ARROW = { seq: '→', same: '⇉', cause: '⇒', contrast: '↯', back: '↶', end: '⇥', trap: '✕' };
   var DIR_ARROW = { on: '→', turn: '↷', close: '⇥', back: '↶' };
@@ -156,10 +160,10 @@
     function sentence(o, gloss) {
       return h('div', {}, [h('p', { class: 'sf-sent', lang: pack.lang }, [o.t, o.src === 'kc' ? h('span', { class: 'kb-note', title: tr('取自课程知识点的例句', 'Example sentence taken from a course knowledge point') }, ' ★') : null]),
         o.r && st.showReading ? h('p', { class: 'sf-read', text: o.r }) : null,
-        gloss && showGloss && o.g ? h('p', { class: 'kb-note', style: 'margin:2px 0 0', text: o.g }) : null]);
+        gloss && showGloss && o.g ? h('p', { class: 'kb-note', style: 'margin:2px 0 0', text: tx(o, 'g') }) : null]);
     }
     function has(re, text) { return new RegExp(re, 'i').test(text); }
-    function tokens(x) { x = x.toLowerCase().replace(/[.,!?;:—\-。，！？、；：“”"']/g, ' '); return isCJK ? x.replace(/\s/g, '').split('') : x.split(/\s+/).filter(Boolean); }
+    function tokens(x) { x = x.toLowerCase().replace(/[.,!?;:—\-。，！？、；：“”"'¡¿«»’…]/g, ' '); return isCJK ? x.replace(/\s/g, '').split('') : x.split(/\s+/).filter(Boolean); }
     function overlap(a, b) { var ta = tokens(a), tb = tokens(b); if (!ta.length) return 0; return ta.filter(function (t) { return tb.indexOf(t) >= 0; }).length / ta.length * Math.min(1, ta.length / tb.length + .25); }
 
     /* ================= 预测：看一幅，猜下一幅 ================= */
@@ -350,7 +354,7 @@
         linesBox.append(h('p', { class: 'kb-prompt', text: tr('这三句话说的是哪一步？按动画的先后排好。', 'Which step does each of these three sentences describe? Put them in the order of the animation.') }),
           h('div', { class: 'sf-lines' }, R.arr.map(function (k, i) {
             return h('div', { class: 'sf-line' + (R.solved ? ' right' : '') }, [
-              h('span', {}, [h('span', { lang: pack.lang, text: steps[k].t }), steps[k].r && st.showReading ? h('small', { class: 'kb-note', style: 'display:block', text: steps[k].r }) : null, R.solved && showGloss ? h('small', { class: 'kb-note', style: 'display:block', text: steps[k].g }) : null]),
+              h('span', {}, [h('span', { lang: pack.lang, text: steps[k].t }), steps[k].r && st.showReading ? h('small', { class: 'kb-note', style: 'display:block', text: steps[k].r }) : null, R.solved && showGloss ? h('small', { class: 'kb-note', style: 'display:block', text: tx(steps[k], 'g') }) : null]),
               speakBtn(steps[k].t, '▶'),
               R.solved ? null : h('button', { type: 'button', 'aria-label': tr('上移', 'Move up'), disabled: i === 0, onclick: function () { var t = R.arr[i - 1]; R.arr[i - 1] = R.arr[i]; R.arr[i] = t; B.emit('reorder', { item: 'process-order', order: R.arr.slice() }); renderLines(); } }, '↑'),
               R.solved ? null : h('button', { type: 'button', 'aria-label': tr('下移', 'Move down'), disabled: i === 2, onclick: function () { var t = R.arr[i + 1]; R.arr[i + 1] = R.arr[i]; R.arr[i] = t; B.emit('reorder', { item: 'process-order', order: R.arr.slice() }); renderLines(); } }, '↓')
@@ -368,7 +372,7 @@
             h('p', { class: 'kb-note', text: tr('页面听不到你。说完再看范例，自己或搭档来判断；自评单独记，不算答对。', 'The page cannot hear you. After speaking, look at the model and judge for yourself or with a partner. The self-rating is recorded separately and does not count as a correct answer.') }));
           if (!R.model) linesBox.append(h('div', { class: 'sf-row' }, [h('button', { class: 'kb-btn primary', type: 'button', onclick: function () { R.model = true; B.emit('compare', { item: 'process-model' }); renderLines(); } }, tr('我说完了，看范例', 'I have said it, show the model'))]));
           else {
-            linesBox.append(h('div', { class: 'kb-card', style: 'margin-top:8px;border-left:4px solid var(--accent)' }, [sentence({ t: pack.process.model, r: pack.process.modelR, g: pack.process.modelG }, true), speakBtn(pack.process.model)]));
+            linesBox.append(h('div', { class: 'kb-card', style: 'margin-top:8px;border-left:4px solid var(--accent)' }, [sentence({ t: pack.process.model, r: pack.process.modelR, g: tx(pack.process, 'modelG') }, true), speakBtn(pack.process.model)]));
             if (!R.rated) linesBox.append(h('div', { class: 'sf-row' }, [['三步都说到了，也用了连接词', true, 'I said all three steps and used connectives'], ['少了一步，或没用连接词', false, 'I missed a step, or used no connectives']].map(function (o) {
               return h('button', { class: 'kb-btn', type: 'button', onclick: function () { R.rated = true; B.attempt('process-say', { selfReport: true, correct: o[1], response: o[0] }); renderLines(); } }, tr(o[0], o[2]));
             })));

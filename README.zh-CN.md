@@ -1,7 +1,7 @@
 # OpenLanguageKit
 
 <p align="center">
-  <img src="./assets/readme/zh/hero.svg" width="100%" alt="OpenLanguageKit：英语、日语、中文、西班牙语、法语课程教什么、按什么顺序教、怎么练。1292 个知识点，56 种练习方式，126 个现成页面，20 套课程方案。">
+  <img src="./assets/readme/zh/hero.svg" width="100%" alt="OpenLanguageKit：英语、日语、中文、西班牙语、法语课程教什么、按什么顺序教、怎么练。1292 个知识点，56 种练习方式，142 个现成页面，20 套课程方案。">
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
 <tr><td width="33%" align="center"><a href="https://www.openlangkit.space/blocks/listen-and-do.html?set=listen-and-do-ja&lang=zh"><img src="./blocks/thumbs/ja-listen-and-do.png" width="100%" alt="听指令做动作（日语）: a practice page you can open"></a><br><sub>听指令做动作（日语）</sub></td><td width="33%" align="center"><a href="https://www.openlangkit.space/blocks/ime-convert.html?set=ime-convert-zh&lang=zh"><img src="./blocks/thumbs/zh-ime-convert.png" width="100%" alt="拼音输入：选对同音字: a practice page you can open"></a><br><sub>拼音输入：选对同音字</sub></td><td width="33%" align="center"><a href="https://www.openlangkit.space/blocks/sound-contrast.html?set=sound-contrast-en&lang=zh"><img src="./blocks/thumbs/en-sound-contrast.png" width="100%" alt="英语最小对立辨音: a practice page you can open"></a><br><sub>英语最小对立辨音</sub></td></tr>
 </table>
 
-全部 126 个页面在[展示页](https://www.openlangkit.space/blocks/)。
+全部 142 个页面在[展示页](https://www.openlangkit.space/blocks/)。
 
 ## 里面有什么
 
@@ -32,7 +32,7 @@
 | **知识点** | 一个可以教的东西（平假名、过去时、把字句），带讲解、例子、常见错误、怎样算掌握、要先学什么 | 1292 个：英语 353，日语 386，中文 211，西班牙语 159，法语 183 |
 | **课程方案** | 同一批知识点，为某一类学习者选好、排好：五岁开始学英语的孩子、要去日本生活的成人、会说不会读的华裔孩子 | 20 套 |
 | **练习方式** | 一种活动的设计契约：学习者做什么、页面怎样回应、怎么检查、结果能说明什么、不能说明什么 | 56 种 |
-| **练习页面** | 按这些契约做好的 HTML 页面，每个都登记了它练的是哪些知识点 | 32 个引擎，126 个页面 |
+| **练习页面** | 按这些契约做好的 HTML 页面，每个都登记了它练的是哪些知识点 | 34 个引擎，142 个页面 |
 | **按年龄的教学法** | 12 岁以下、12 岁到大学、成人三个年龄段：一次练多久、讲不讲规则、怎样反馈、图和文字怎么用，以及 56 种练习方式各自怎么变 | 3 个年龄段 |
 | **工作流和图片指令** | 把几种练习排成一次完整活动（绘本阅读有两种读法）；还有一个小工具，为要生成的图片写出提示语和验收清单 | 2 个工作流，8 种图片用途 |
 | **规划器** | 把“谁在学”变成一份按周排好的计划 | 浏览器、Node、命令行都能跑 |

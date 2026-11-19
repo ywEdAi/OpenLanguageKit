@@ -1282,6 +1282,124 @@
      "default": "One or two sentences explaining that the arrow shows who gives to whom, where things move, or who is affected."
     }
    ]
+  },
+  "choose-by-intent": {
+   "summary": "The same kind of practice (choosing between two correct forms by meaning); age changes the items and how many, the steps per item, when the rule appears, how feedback is worded, who is alongside and who the record is for.",
+   "rows": [
+    {
+     "variable": "roundSize",
+     "child": "Six pictures a round (three pairs).",
+     "youth": "All 18 items; the learner picks which pair first.",
+     "adult": "The learner first picks the session length: 6 items (about 5 minutes), 12 or all; the pairs alternate."
+    },
+    {
+     "variable": "stepsPerItem",
+     "child": "One step: look at the picture and choose one of two wordings.",
+     "youth": "Two steps: choose the meaning you want, then the form.",
+     "adult": "As for youth."
+    },
+    {
+     "variable": "pictureShare",
+     "child": "The picture carries the meaning (who Léa is speaking to; doing it now or the week chart on the wall); one sentence only.",
+     "youth": "No picture; the situation is two or three sentences of text.",
+     "adult": "As for youth."
+    },
+    {
+     "variable": "ruleTiming",
+     "child": "No rule is shown.",
+     "youth": "The rule appears after three items in a pair, together with “where the rule stops”.",
+     "adult": "The rule is in the side panel from the start."
+    },
+    {
+     "variable": "metalanguage",
+     "child": "No terms; the two wordings are told apart by colour and the buttons carry the words themselves.",
+     "youth": "Buttons carry the name of the form; terms appear in the rule.",
+     "adult": "Each form button carries a one-line term under its name."
+    },
+    {
+     "variable": "l1Compare",
+     "child": "None.",
+     "youth": "None.",
+     "adult": "One comparison with a language the learner knows, fixed in the pack, under the rule."
+    },
+    {
+     "variable": "feedbackForm",
+     "child": "Says what the picture shows (“A friend: tu”), with another go straight away.",
+     "youth": "Names the kind of error first (situation misread / form possible but wrong meaning / form cannot go here), then lets the learner choose again.",
+     "adult": "States directly “said this way it means …” or “not possible here”."
+    },
+    {
+     "variable": "alongside",
+     "child": "The side panel is one prompt for the adult alongside: what to ask first, and not to give the answer.",
+     "youth": "In step 4 the learner can hand their sentence to a partner, who sees only the sentence and says what it means.",
+     "adult": "Works alone."
+    },
+    {
+     "variable": "oralJudge",
+     "child": "“Your own” is recorded by the adult: said it alone / after a reminder / not yet.",
+     "youth": "Written; the page checks the form and a cue word, the learner rates the meaning, then a partner reads it.",
+     "adult": "Two or three sentences; the page checks the form and cue words, the learner rates the meaning."
+    },
+    {
+     "variable": "recordAudience",
+     "child": "The record is worded for the adult: how many alone, how many needed a second look; no numbers for the child.",
+     "youth": "The learner sees a list of what they chose right without help.",
+     "adult": "Worded as “what you managed in this session”, with the note that it is tentative evidence from a controlled context."
+    }
+   ]
+  },
+  "aspect-timeline": {
+   "summary": "The same practice (see the shape in time first, then choose the form); age changes whether picture cards or a timeline are used, how many steps a screen has, when the pattern appears, how feedback is worded, and who judges the learner's own sentences.",
+   "rows": [
+    {
+     "variable": "roundSize",
+     "child": "Up to 6 items a round, up to 4 in reverse, each with one verb to judge.",
+     "youth": "All items of the part (11 to 16), with a choice of which part to start with.",
+     "adult": "As for youth, plus “I know this one: skip”."
+    },
+    {
+     "variable": "perScreen",
+     "child": "One step a screen: tap one of three picture cards, then one of two words.",
+     "youth": "Two steps an item: give each of one or two verbs a shape (one of four) and set how the two events sit together, lock, then choose the forms and check.",
+     "adult": "As for youth; the timeline also shows speech time S and reference time R."
+    },
+    {
+     "variable": "ruleTiming",
+     "child": "No pattern shown, no tense names; the two forms differ by colour only.",
+     "youth": "The pattern box starts empty and fills after three items in the part, together with the terms; it can be opened early as hint 3 (recorded as assisted).",
+     "adult": "Pattern, terms and “where it stops” are shown from the start."
+    },
+    {
+     "variable": "l1Compare",
+     "child": "None.",
+     "youth": "None.",
+     "adult": "One line under the pattern compares with a language the learner knows (written in the pack)."
+    },
+    {
+     "variable": "instructionChannel",
+     "child": "A speaker button beside the context; both versions of the sentence can be heard before choosing; a panel for the grown-up alongside.",
+     "youth": "Text; the whole sentence can be heard only after answering.",
+     "adult": "Text; the whole sentence can be heard only after answering."
+    },
+    {
+     "variable": "feedbackForm",
+     "child": "One short question (“At that moment, was it finished?”); the wrong card greys out and the child tries again at once; no hint buttons.",
+     "youth": "Names the kind of error (picture wrong / picture right, form wrong / form right, picture wrong), shows the two pictures side by side and lets the learner redo it; two or three hint levels.",
+     "adult": "The same classification, plus the reason and a next step; two hint levels."
+    },
+    {
+     "variable": "oralJudge",
+     "child": "Own sentences: the child taps a picture and says the sentence; the grown-up taps “said it / not yet”, recorded as the grown-up's judgement.",
+     "youth": "Three written sentences with a self-named form; a classmate can draw the picture from the sentence alone and compare, recorded as the classmate's judgement.",
+     "adult": "Four written sentences with a self-named form; the page only checks that picture and form agree and that two kinds of picture were used."
+    },
+    {
+     "variable": "recordAudience",
+     "child": "The round ends with “done”; the record is folded under “Record for the grown-up alongside”.",
+     "youth": "Shown to the learner, with what the evidence does and does not show.",
+     "adult": "Worded by what was done (pictures right unaided, forms right unaided)."
+    }
+   ]
   }
  }
 }

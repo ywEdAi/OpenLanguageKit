@@ -11,7 +11,7 @@ BG, INK, MUTED, LINE, EDGE = "#faf7f1", "#20222b", "#62657a", "#e7e2d7", "#ddd5c
 ACCENT, VIOLET = "#3d4fe0", "#8a4fe0"
 PEACH, SKY, LAV, SAGE = "#f8dfcb", "#d8e8f7", "#e7e1f8", "#dce9d6"
 
-NUM = {"kcs": "1,292", "prims": "56", "pages": "126", "tracks": "20"}
+NUM = {"kcs": "1,292", "prims": "56", "pages": "142", "tracks": "20"}
 
 T = {
  "en": {

@@ -1,7 +1,7 @@
 # OpenLanguageKit
 
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="OpenLanguageKit: what to teach, in what order, and how to practise it, for English, Japanese, Chinese, Spanish and French. 1,292 knowledge points, 56 practice types, 126 ready pages, 20 course tracks.">
+  <img src="./assets/readme/hero.svg" width="100%" alt="OpenLanguageKit: what to teach, in what order, and how to practise it, for English, Japanese, Chinese, Spanish and French. 1,292 knowledge points, 56 practice types, 142 ready pages, 20 course tracks.">
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@ These are real pages from this repository. Click one to open it; nothing to inst
 <tr><td width="33%" align="center"><a href="https://www.openlangkit.space/blocks/listen-and-do.html?set=listen-and-do-ja&lang=en"><img src="./blocks/thumbs/ja-listen-and-do.png" width="100%" alt="Listen and do (Japanese): a practice page you can open"></a><br><sub>Listen and do (Japanese)</sub></td><td width="33%" align="center"><a href="https://www.openlangkit.space/blocks/ime-convert.html?set=ime-convert-zh&lang=en"><img src="./blocks/thumbs/zh-ime-convert.png" width="100%" alt="Pinyin input: pick the right character: a practice page you can open"></a><br><sub>Pinyin input: pick the right character</sub></td><td width="33%" align="center"><a href="https://www.openlangkit.space/blocks/sound-contrast.html?set=sound-contrast-en&lang=en"><img src="./blocks/thumbs/en-sound-contrast.png" width="100%" alt="English minimal pairs: a practice page you can open"></a><br><sub>English minimal pairs</sub></td></tr>
 </table>
 
-All 126 pages are in the [gallery](https://www.openlangkit.space/blocks/).
+All 142 pages are in the [gallery](https://www.openlangkit.space/blocks/).
 
 ## What you get
 
@@ -32,7 +32,7 @@ All 126 pages are in the [gallery](https://www.openlangkit.space/blocks/).
 | **Knowledge points** | One teachable thing each (hiragana, the past tense, the 把 sentence), with an explanation, examples, common errors, what mastery looks like, and what must be learned first | 1,292: English 353, Japanese 386, Chinese 211, Spanish 159, French 183 |
 | **Course tracks** | The same knowledge points selected and ordered for a kind of learner: a five-year-old starting English, an adult moving to Japan, a heritage child who speaks Chinese but cannot read it | 20 |
 | **Practice types** | Design contracts for an activity: what the learner does, how the page responds, how it is checked, and what the result does and does not prove | 56 |
-| **Practice pages** | Ready HTML pages built from those contracts, each tied to the knowledge points it practises | 126 pages from 32 engines |
+| **Practice pages** | Ready HTML pages built from those contracts, each tied to the knowledge points it practises | 142 pages from 34 engines |
 | **Teaching by age** | For under 12, 12 to university, and adults: how long a session is, whether rules are explained, how feedback is given, how pictures and text are used, and how each of the 56 practice types changes | 3 bands |
 | **Workflows and picture briefs** | Complete activities built from several practice types (picture-book reading in two modes), and a tool that writes the prompt and the acceptance checklist for a generated picture | 2 workflows, 8 picture roles |
 | **Planner** | Turns "who is learning" into a week-by-week plan | browser, Node, command line |

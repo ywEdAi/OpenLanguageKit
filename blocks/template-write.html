@@ -136,11 +136,12 @@
     function isAscii(x) { return /^[a-z0-9' ]+$/i.test(x); }
     function found(hay, alt) {
       var a = nf(alt).toLowerCase().replace(/[\u2018\u2019]/g, "'"), hs = nf(hay).toLowerCase().replace(/[\u2018\u2019]/g, "'");
-      if (isAscii(a)) return new RegExp('(^|[^a-z0-9])' + a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=[^a-z0-9]|$)').test(hs);
+      // accented Latin letters count as letters, so "te" is not found inside "fête" nor "ana" inside "mañana" (es / fr packs)
+      if (isAscii(a)) return new RegExp('(^|[^a-z0-9\u00c0-\u024f])' + a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=[^a-z0-9\u00c0-\u024f]|$)').test(hs);
       return hs.indexOf(a) >= 0;
     }
     function chunks(text) {
-      var x = nf(text).replace(/\b(mr|ms|mrs|dr|st)\./gi, '$1').replace(/\b([ap])\.m\./gi, '$1m');
+      var x = nf(text).replace(/\b(mr|ms|mrs|dr|st|sr|sra|srta|dra)\./gi, '$1').replace(/\b([ap])\.m\./gi, '$1m');
       return x.replace(/([.!?。！？\n])/g, '$1\u0001').split('\u0001').map(function (c) { return c.trim(); }).filter(Boolean);
     }
     function scope(text, rule) {

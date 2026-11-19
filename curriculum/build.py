@@ -178,7 +178,7 @@ def main(langs):
             'window.PRIMITIVES_EN = ' + etext + ';\n'
             '(function () { var P = window.PRIMITIVES, E = window.PRIMITIVES_EN; if (!P || !E) return;\n'
             '  P.primitives.forEach(function (p) { var e = E.primitives[p.id]; if (!e) return; p.nameZh = p.name;\n'
-            '    Object.keys(e).forEach(function (k) { if (k !== "id" && k !== "implementations") p[k] = e[k]; }); });\n'
+            '    Object.keys(e).forEach(function (k) { if (k !== "id" && k !== "implementations" && k !== "status") p[k] = e[k]; }); });\n'
             '  P.familiesZh = P.families; P.families = E.families; })();\n')
     ptext = json.dumps(prims, ensure_ascii=False)
     ptext = ptext.replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')

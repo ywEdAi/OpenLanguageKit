@@ -106,7 +106,12 @@
     var B = KTBlock.init({ id: 'repair-and-backchannel', primitive: 'prim:repair-and-backchannel', title: T(pack, 'title'), set: pack.id });
     document.title = T(pack, 'title') + ' · Repair';
     var modes = [{ id: 'live', label: L('1 当场修复', '1 Repair on the spot') }, { id: 'review', label: L('2 回看', '2 Look back') }, { id: 'say', label: L('3 自己说', '3 Say it yourself') }, { id: 'ack', label: L('4 对方的“嗯”', '4 Their “uh-huh”') }];
-    function child() { return B.variant === 'child'; }
+    // A pack without a child conversation has no child version: no switch, and variant=child falls back to the
+    // standard version with one visible line saying so (same rule as exchange-script.html).
+    var hasChild = pack.dialogues.some(function (d) { return d.child; });
+    var childFallback = B.variant === 'child' && !hasChild;
+    if (childFallback) { B.variant = 'adult'; document.documentElement.dataset.variant = 'adult'; }
+    function child() { return hasChild && B.variant === 'child'; }
     var byId = {}; pack.dialogues.forEach(function (d) { byId[d.id] = d; });
     function pool(mode) {
       var list = pack.dialogues.filter(function (d) { return child() ? d.child : !d.child && (mode === 'say' ? d.step3 : !d.step3); });
@@ -127,13 +132,13 @@
       return list.length ? list[0].id : pack.dialogues[0].id;
     }
     st.dlg = pickDlg();
-    var ui = KTBlock.chrome(B, { title: T(pack, 'title'), subtitle: T(pack, 'subtitle'), modes: modes, mode: st.mode,
+    var ui = KTBlock.chrome(B, { title: T(pack, 'title'), subtitle: T(pack, 'subtitle'), modes: modes, mode: st.mode, childSwitch: hasChild,
       onMode: function (m) { st.mode = m; ui.setMode(m); st.dlg = pickDlg(); B.emit('view', { mode: m, dialogue: st.dlg }); restart(); },
       onVariant: function () { st.timerOn = !child(); st.dlg = pickDlg(); restart(); } });
     var bar = h('div', { class: 'kb-bar' });
     var mainCol = h('div', { class: 'rb-main' });
     var side = h('aside', { class: 'rb-side' });
-    document.getElementById('app').append(ui.header, h('main', { class: 'kb-main' }, [bar, h('div', { class: 'rb-layout' }, [mainCol, side])]), ui.drawer);
+    document.getElementById('app').append(ui.header, h('main', { class: 'kb-main' }, [childFallback ? h('p', { class: 'kb-note', role: 'status', text: L('这一组还没有儿童版，现在显示的是标准版。', 'This set has no child version yet; this is the standard version.') }) : null, bar, h('div', { class: 'rb-layout' }, [mainCol, side])]), ui.drawer);
     B.emit('view', { mode: st.mode, set: pack.id, dialogue: st.dlg });
 
     function dlg() { return byId[st.dlg]; }
@@ -144,9 +149,12 @@
       if (!B.speak(text, pack.speech, rate ? { rate: rate } : {}) && !warned) { warned = true; st.textOn = true; if (noteEl) noteEl.textContent = L('这个浏览器不能播放语音，已改为显示文字（显示文字时完成的记为辅助）。', 'This browser cannot play speech, so the text is shown (moments done with the text showing count as assisted).'); }
     }
     function lineAt(i) { return dlg().lines[i]; }
+    // A conversation may carry its own phrase bank (dialogue.phrases), e.g. tú / tu forms with a friend while the
+    // pack-level bank uses usted / vous; moves it does not list fall back to the pack's bank.
+    function bank(a) { var d = dlg(); return (d && d.phrases && d.phrases[a]) || pack.phrases[a] || []; }
     function phrasesFor(a, mo) {
       if (a === 'confirm' && mo && mo.confirm) return mo.confirm;
-      var list = (pack.phrases[a] || []).map(function (p) { return Object.assign({}, p, { text: fill(p.text, mo) }); });
+      var list = bank(a).map(function (p) { return Object.assign({}, p, { text: fill(p.text, mo) }); });
       if (mo && mo.extraPhrases && mo.extraPhrases[a]) list = list.concat(mo.extraPhrases[a]);
       return list;
     }
@@ -377,7 +385,7 @@
         card.append(h('div', { class: 'pair' }, [
           h('div', {}, [h('b', { text: L('你第一次说的', 'What you first said') }), f.phrase ? h('span', { lang: pack.lang, text: f.phrase }) : h('span', { class: 'kb-note', text: L('（没说修复的话）', '(no repair)') })]),
           h('div', {}, [h('b', { text: mo.type === 'none' ? L('这里可以做的', 'What works here') : L('这一类的得体说法', 'Good ways to say it') }),
-            mo.type === 'none' ? h('span', { lang: pack.lang, text: (pack.phrases.backchannel || []).filter(function (p) { return p.ok; }).map(function (p) { return p.text; }).join(' / ') + L('，或者不出声继续听', ', or keep listening') }) : h('ul', {}, okPhrases(mo).map(function (t) { return h('li', { lang: pack.lang, text: t }); }))])]));
+            mo.type === 'none' ? h('span', { lang: pack.lang, text: bank('backchannel').filter(function (p) { return p.ok; }).map(function (p) { return p.text; }).join(' / ') + L('，或者不出声继续听', ', or keep listening') }) : h('ul', {}, okPhrases(mo).map(function (t) { return h('li', { lang: pack.lang, text: t }); }))])]));
       } else {
         card.append(h('div', { class: 'tools' }, [h('button', { class: 'kb-btn', onclick: function () { B.hint(cid, 'type'); st.showType = cid; render(); } }, L('提示：这一句是什么麻烦', 'Hint: what was the trouble here')),
           st.showType === cid ? h('span', { class: 'kb-note', text: typeName(mo.type) }) : null]));

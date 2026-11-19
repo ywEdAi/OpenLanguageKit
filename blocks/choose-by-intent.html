@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choose by intent</title>
+<link rel="stylesheet" href="runtime/block.css">
+<style>
+  .cb-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 16px; align-items: start; }
+  @media (max-width: 860px) { .cb-layout { grid-template-columns: 1fr; } }
+  [data-band="child"] .cb-layout { grid-template-columns: minmax(0, 1fr) 250px; }
+  @media (max-width: 860px) { [data-band="child"] .cb-layout { grid-template-columns: 1fr; } }
+  .cb-main { display: grid; gap: 12px; min-width: 0; }
+  .cb-side { display: grid; gap: 12px; min-width: 0; }
+  .cb-side h2 { font-size: .95rem; margin: 0 0 6px; }
+  .cb-side p { margin: 4px 0; font-size: .9rem; }
+  .kb-bar select { max-width: min(60vw, 260px); }
+  .cb-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .cb-seg button { border: 0; background: var(--panel); padding: 5px 12px; }
+  .cb-seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  [data-band="child"] .kb-modes [data-mode="swap"] { display: none; }
+  .cb-step { font-size: .78rem; color: var(--muted); text-transform: none; margin: 0 0 4px; }
+  .cb-sit { margin: 0 0 10px; }
+  .cb-sit mark, .cb-cue { background: var(--warn-soft); color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; border-radius: 3px; padding: 0 2px; }
+  .cb-sent { font-size: 1.3rem; margin: 6px 0; line-height: 1.7; }
+  [data-band="child"] .cb-sent { font-size: 1.9rem; text-align: center; }
+  .gap { display: inline-block; min-width: 3.2em; text-align: center; border-bottom: 3px solid var(--muted); padding: 0 4px; font-weight: 700; }
+  .gap.empty { color: transparent; border-bottom-style: dashed; }
+  .gap.f1 { color: var(--t1); border-color: var(--t1); } .gap.f2 { color: var(--t2); border-color: var(--t2); }
+  .gap.f3 { color: var(--t3); border-color: var(--t3); } .gap.f4 { color: var(--t4); border-color: var(--t4); }
+  .gap.bad { text-decoration: line-through; }
+  .cb-opts { display: grid; gap: 8px; }
+  .cb-opts.row { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+  .cb-opt { text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius); padding: 9px 12px; display: flex; gap: 10px; align-items: baseline; width: 100%; }
+  .cb-opt:hover:not(:disabled) { border-color: var(--accent); }
+  .cb-opt:disabled { cursor: default; opacity: .75; }
+  .cb-opt .num { font-size: .75rem; color: var(--muted); min-width: 1.1em; }
+  .cb-opt.form { border-left-width: 6px; font-size: 1.1rem; font-weight: 600; }
+  .cb-opt.f1 { border-left-color: var(--t1); } .cb-opt.f2 { border-left-color: var(--t2); } .cb-opt.f3 { border-left-color: var(--t3); } .cb-opt.f4 { border-left-color: var(--t4); }
+  .cb-opt.picked { border-color: var(--accent); background: var(--accent-soft); opacity: 1; }
+  .cb-opt.right { border-color: var(--accent); background: var(--accent-soft); opacity: 1; }
+  .cb-opt.off { border-color: var(--bad); background: var(--bad-soft); opacity: 1; }
+  .cb-opt small { display: block; font-weight: 400; font-size: .8rem; color: var(--muted); }
+  [data-band="child"] .cb-opt.form { font-size: 1.6rem; padding: 16px; justify-content: center; border-left-width: 10px; }
+  .cb-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .cb-hint { padding: 8px 12px; border-radius: 10px; background: var(--warn-soft); font-size: .92rem; margin: 0; }
+  .cb-flag { display: inline-block; font-size: .78rem; padding: 1px 8px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); }
+  .cb-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+  .cb-pair > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+  .cb-pair b { display: block; font-size: .75rem; color: var(--muted); font-weight: 600; }
+  .cb-pic { border: 0; padding: 0; background: none; display: block; width: 100%; max-width: 420px; margin: 0 auto; }
+  .cb-pic svg { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+  .cb-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cb-pics button { border: 3px solid var(--line); border-radius: 16px; padding: 3px; background: var(--panel); }
+  .cb-pics button svg { display: block; width: 100%; height: auto; border-radius: 11px; }
+  .cb-pics button.right { border-color: var(--accent); } .cb-pics button.off { border-color: var(--bad); }
+  .cb-count { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cb-count span { border: 1px solid var(--line); border-left-width: 5px; border-radius: 8px; padding: 2px 8px; font-size: .88rem; }
+  .cb-list { margin: 4px 0; padding-left: 18px; font-size: .9rem; }
+  .cb-checks { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 4px; font-size: .92rem; }
+  .cb-checks li.no { color: var(--bad); }
+  textarea { width: 100%; min-height: 84px; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 8px; }
+  .cb-contrast { margin: 4px 0 0; padding-left: 18px; }
+  @media (max-width: 600px) {
+    .cb-dock .cb-opts.row { position: sticky; bottom: 0; background: var(--panel); padding: 8px 0; z-index: 2; }
+    .cb-sent { font-size: 1.15rem; }
+    [data-band="child"] .cb-sent { font-size: 1.5rem; }
+  }
+</style>
+<script src="runtime/block.js"></script>
+<script src="registry.js"></script>
+<script src="age-design.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  'use strict';
+  var h = KTBlock.h, L = KTBlock.L, T = KTBlock.t, icon = KTBlock.icon;
+  var params = new URLSearchParams(location.search);
+  var setId = params.get('set') || 'choose-by-intent-en';
+  var reg = (window.KT_REGISTRY && KT_REGISTRY.packs) || {};
+  var entry = reg[setId] || {};
+  if (entry.block && entry.block !== 'choose-by-intent') { document.getElementById('app').textContent = L('数据包 ' + setId + ' 属于积木 ' + entry.block + '，不能在这里打开。', 'Data pack ' + setId + ' belongs to the block ' + entry.block + ' and cannot be opened here.'); return; }
+  // fallback while the registry does not list the pack yet: Spanish and French packs live in their own files
+  var file = entry.file || (/-(es|fr)$/.test(setId) ? 'data/' + setId + '.js' : 'data/choose-by-intent.js');
+  var s = document.createElement('script');
+  s.src = file;
+  s.onload = function () { if (KT_DATA[setId]) start(KT_DATA[setId]); else document.getElementById('app').textContent = L('未知的数据包：', 'Unknown data pack: ') + setId; };
+  s.onerror = function () { document.getElementById('app').textContent = L('数据包加载失败：', 'Could not load the data pack: ') + file; };
+  document.head.appendChild(s);
+
+  /* Locked answers for step 2 (swap the form). A pack lists the ones it uses in `changes`; the order never changes. */
+  var CHANGES = [
+    { id: 'fact', zh: '说的内容变了', en: 'It now says something different' },
+    { id: 'stance', zh: '内容没变，变的是和对方的关系（亲疏、客气）', en: 'Same content; what changes is the relationship with the listener' },
+    { id: 'none', zh: '在这里没有实际差别', en: 'No real difference here' },
+    { id: 'invalid', zh: '换了以后句子不成立', en: 'The new sentence is not correct' }
+  ];
+
+  function start(pack) {
+    var B = KTBlock.init({ id: 'choose-by-intent', primitive: 'prim:choose-by-intent', title: T(pack, 'title'), set: pack.id });
+    document.title = T(pack, 'title') + ' · Choose by intent';
+    var hasChild = !!(pack.child && pack.child.pairs && pack.child.pairs.length);
+    var band = params.get('band');
+    if (['child', 'youth', 'adult'].indexOf(band) < 0) band = params.get('variant') === 'child' ? 'child' : 'adult';
+    // A pack without child content has no child version: no child button, and band=child falls back to the adult
+    // version with one visible line saying so.
+    var childFallback = band === 'child' && !hasChild;
+    if (childFallback) band = 'adult';
+    function applyBand() { B.variant = band === 'child' ? 'child' : 'adult'; document.documentElement.dataset.variant = B.variant; document.documentElement.dataset.band = band; }
+    applyBand();
+    function child() { return band === 'child'; }
+
+    var modes = [{ id: 'choose', label: L('1 选一个', '1 Choose') }, { id: 'swap', label: L('2 换一个', '2 Swap it') }, { id: 'read', label: L('3 反过来读', '3 Read it back') }, { id: 'own', label: L('4 自己说', '4 Your own') }];
+    var setsById = {}; pack.sets.forEach(function (x) { setsById[x.id] = x; });
+    function formOf(setKey, id) { return setsById[setKey].forms.filter(function (f) { return f.id === id; })[0]; }
+    var st = {
+      mode: modes.some(function (m) { return m.id === params.get('mode'); }) ? params.get('mode') : 'choose',
+      set: setsById[params.get('focus')] ? params.get('focus') : 'all', len: 6,
+      idx: 0, queue: [], flow: {}, counts: {}, recent: {}, streak: {}, tried: {}, habit: null
+    };
+    if (child() && st.mode === 'swap') st.mode = 'choose';
+
+    var ui = KTBlock.chrome(B, { title: T(pack, 'title'), subtitle: T(pack, 'subtitle'), modes: modes, mode: st.mode, childSwitch: false,
+      onMode: function (m) { st.mode = m; ui.setMode(m); B.emit('view', { mode: m, band: band }); enter(); } });
+    var bar = h('div', { class: 'kb-bar' }), mainCol = h('div', { class: 'cb-main' }), side = h('aside', { class: 'cb-side' }), ageBox = h('div', {});
+    document.getElementById('app').append(ui.header, h('main', { class: 'kb-main' }, [
+      childFallback ? h('p', { class: 'kb-note', role: 'status', text: L('这一组没有儿童版，现在显示的是成人版。', 'This set has no child version; this is the adult version.') }) : null,
+      bar, h('div', { class: 'cb-layout' }, [mainCol, side]), ageBox]), ui.drawer);
+    B.emit('view', { mode: st.mode, set: pack.id, band: band });
+
+    var warned = false;
+    function speak(text) {
+      if (!text) return;
+      if (!B.speak(text, pack.speech) && !warned) { warned = true; }
+    }
+    function playBtn(text, id) {
+      return h('button', { class: 'kb-btn', 'aria-label': L('听这句话', 'Hear the sentence'), onclick: function () { speak(text); B.emit('select', { item: id, replay: true }); } }, [icon('speaker'), L(' 听', ' Listen')]);
+    }
+
+    /* ---- sentences with a gap ---- */
+    function fillsOf(obj, form) { var f = obj.fill[form]; return Array.isArray(f) ? f : [f]; }
+    function plain(frame, parts) { var i = 0; return frame.replace(/___/g, function () { var p = parts[Math.min(i, parts.length - 1)]; i += 1; return p; }); }
+    function sentence(frame, parts, cls) {
+      var segs = frame.split('___'), out = h('span', { lang: pack.lang });
+      segs.forEach(function (seg, i) {
+        out.append(seg);
+        if (i < segs.length - 1) out.append(h('span', { class: 'gap ' + (parts ? cls || '' : 'empty'), text: parts ? parts[Math.min(i, parts.length - 1)] : '___' }));
+      });
+      return out;
+    }
+    function tone(setKey, form) { var f = formOf(setKey, form); return 'f' + (f ? f.tone : 1); }
+    function situation(it, showCue) {
+      var text = T(it, 'sit'), cue = T(it, 'cue'), p = h('p', { class: 'cb-sit' });
+      var k = showCue && cue ? text.indexOf(cue) : -1;
+      if (k < 0) { p.textContent = text; return p; }
+      p.append(text.slice(0, k), h('mark', { text: cue }), text.slice(k + cue.length));
+      return p;
+    }
+
+    /* ---- queues ---- */
+    function byFilter(list) {
+      var out = list.filter(function (x) { return st.set === 'all' || x.set === st.set; });
+      if (B.kc) { var k = out.filter(function (x) { return (x.kcs || setsById[x.set].kcs || []).indexOf(B.kc) >= 0; }); if (k.length) out = k; }
+      return out;
+    }
+    function interleave(list) {   // round-robin over the sets, so a short session still meets every pair
+      var groups = {}, order = [], out = [];
+      list.forEach(function (x) { if (!groups[x.set]) { groups[x.set] = []; order.push(x.set); } groups[x.set].push(x); });
+      for (var i = 0; out.length < list.length; i++) order.forEach(function (k) { if (groups[k][i]) out.push(groups[k][i]); });
+      return out;
+    }
+    function childSides() {
+      var ps = pack.child.pairs, out = [];
+      ps.forEach(function (p, i) { out.push({ pair: p, side: i % 2 ? 'b' : 'a' }); });
+      ps.forEach(function (p, i) { out.push({ pair: p, side: i % 2 ? 'a' : 'b' }); });
+      return out.map(function (x) { var sd = x.pair[x.side]; return { id: x.pair.id + '-' + x.side, set: x.pair.set, kcs: x.pair.kcs, pair: x.pair, sideKey: x.side, sd: sd }; });
+    }
+    function buildQueue() {
+      if (child()) return st.mode === 'own' ? childSides().slice(0, pack.child.pairs.length) : childSides();
+      if (st.mode === 'choose') { var q = interleave(byFilter(pack.items)); return band === 'adult' && st.len ? q.slice(0, st.len) : q; }
+      if (st.mode === 'swap') return interleave(byFilter(pack.swaps));
+      if (st.mode === 'read') return interleave(byFilter(pack.reads));
+      return byFilter(pack.own);
+    }
+    function enter() { st.queue = buildQueue(); st.idx = 0; st.habit = null; render(); }
+    function cur() { return st.queue[st.idx]; }
+    function flow(key) { return st.flow[key] || (st.flow[key] = {}); }
+    function next() { st.idx += 1; st.habit = null; if (st.idx >= st.queue.length) B.emit('complete', { mode: st.mode, band: band, items: st.queue.length }); render(); window.scrollTo(0, 0); }
+
+    /* ---- shared bits ---- */
+    function stepLine(text) { return h('p', { class: 'cb-step', text: L('第 ', 'Item ') + (st.idx + 1) + ' / ' + st.queue.length + (text ? ' · ' + text : '') }); }
+    function nextBtn() { return h('button', { class: 'kb-btn primary', onclick: next }, [st.idx + 1 < st.queue.length ? L('下一题 ', 'Next ') : L('看这一轮的记录 ', 'See this round '), icon('arrowRight')]); }
+    function optBtn(n, body, cls, onclick, disabled) { return h('button', { class: 'cb-opt ' + (cls || ''), disabled: disabled, onclick: onclick }, [h('span', { class: 'num', text: String(n) }), h('span', {}, body)]); }
+    function why(text) { return band === 'youth' ? L('为什么这样问：', 'Why this step: ') + text : null; }
+
+    /* ---- step 1: choose (youth / adult) ---- */
+    function intentsOf(it) { return it.intents || setsById[it.set].forms.map(function (fm) { return { form: fm.id, t: fm.means, tEn: fm.meansEn }; }); }
+    function renderChoose(it) {
+      var f = flow('c:' + it.id), set = setsById[it.set], idF = 'f:' + it.id, idI = 'i:' + it.id, intents = intentsOf(it);
+      var card = h('div', { class: 'kb-card' });
+      card.append(stepLine(set.label));
+      card.append(situation(it, f.showCue || f.done));
+      card.append(h('p', { class: 'cb-sent' }, [sentence(it.frame, f.done ? fillsOf(it, it.answer) : (f.last ? fillsOf(it, f.last) : null), f.done ? tone(it.set, it.answer) : (f.last ? tone(it.set, f.last) + ' bad' : ''))]));
+      mainCol.append(card);
+      var dock = h('div', { class: 'kb-card cb-dock' });
+      if (f.hint === 1) dock.append(h('p', { class: 'cb-hint', text: T(set, 'ask') }));
+      if (f.hint === 3) dock.append(h('div', { class: 'cb-hint' }, [L('两种形式各一个最小对比：', 'One minimal contrast for each form:'), h('ul', { class: 'cb-contrast' }, set.contrast.map(function (c) {
+        return h('li', {}, [h('b', { lang: pack.lang, text: c.tl }), ' — ' + T(c, 'gloss')]); }))]));
+      if (f.intent === undefined) {
+        // 1a: state the intent first
+        dock.append(h('p', { class: 'kb-prompt', text: L('先不选形式。你想表达的是哪一个？', 'Leave the form for a moment. Which one do you want to say?') }));
+        var w1 = why(L('两个形式都是对的句子，决定用哪一个的是你想说的意思。', 'Both forms make correct sentences; what decides is the meaning you want.')); if (w1) dock.append(h('p', { class: 'kb-note', text: w1 }));
+        dock.append(h('div', { class: 'cb-opts' }, intents.map(function (o, i) {
+          return optBtn(i + 1, T(o, 't'), '', function () {
+            f.intent = i; f.intentOk = o.form === it.answer;
+            B.attempt(idI, { correct: f.intentOk, response: { intent: o.form, band: band } });
+            if (!f.intentOk) { f.showCue = true; if (!B.status(idF)) B.hint(idF, 'intent-shown'); }
+            render();
+          });
+        })));
+      } else {
+        var right = intents.filter(function (o) { return o.form === it.answer; })[0];
+        dock.append(h('p', { class: 'kb-feedback' + (f.intentOk ? '' : ' warn') }, [
+          f.intentOk ? L('你想表达的是：', 'What you want to say: ') : (band === 'youth' ? L('错在哪一类：意思读错了。情境里标出的那一处说明，你想表达的是：', 'Kind of error: the situation was misread. The marked part shows that what you want to say is: ') : L('看情境里标出的那一处。你想表达的是：', 'Look at the marked part of the situation. What you want to say is: ')),
+          h('b', { text: T(right, 't') })]));
+        if (!f.done) {
+          dock.append(h('p', { class: 'kb-prompt', text: L('现在选形式：', 'Now choose the form:') }));
+          dock.append(h('div', { class: 'cb-opts row' }, set.forms.map(function (fm, i) {
+            return optBtn(i + 1, [fm.label, band === 'adult' && T(fm, 'term') ? h('small', { text: T(fm, 'term') }) : null], 'form f' + fm.tone + (f.last === fm.id ? ' off' : ''), function () { pickForm(it, fm.id); });
+          })));
+          if (f.last) {
+            var o = it.others[f.last];
+            dock.append(h('p', { class: 'kb-feedback warn' }, [
+              band === 'youth' ? (o.ok ? L('错在哪一类：形式本身可以，意思不对。', 'Kind of error: the form is possible, but the meaning is not the one you want. ') : L('错在哪一类：这个形式放不进这里。', 'Kind of error: this form cannot go here. '))
+                : (o.ok ? L('这样说也是对的句子，但意思会变成：', 'This is also a correct sentence, but said this way it means: ') : L('这里不能这样说：', 'Not possible here: ')),
+              T(o, 't'), ' ', L('可以改选。', 'You can choose again.')]));
+          }
+          if (st.habit) dock.append(h('p', { class: 'kb-feedback warn', text: L('你连着三题都选了“' + st.habit + '”，而且不是每题都对。可能是在按习惯选：先回到“你想表达的是什么”。', 'You chose “' + st.habit + '” three times in a row, and not all were right. You may be choosing out of habit: go back to what you want to say.') }));
+          var fade = (st.streak[it.set] || 0) >= 4;
+          dock.append(h('div', { class: 'cb-tools' }, [
+            h('button', { class: 'kb-btn', onclick: function () { B.hint(idF, 1); f.hint = 1; render(); } }, L('提示 1：问自己一句', 'Hint 1: a question to ask yourself')),
+            h('button', { class: 'kb-btn', onclick: function () { B.hint(idF, 2); f.showCue = true; f.hint = 2; render(); } }, L('提示 2：标出线索', 'Hint 2: mark the cue')),
+            fade ? null : h('button', { class: 'kb-btn', onclick: function () { B.hint(idF, 3); f.hint = 3; render(); } }, L('提示 3：最小对比', 'Hint 3: a minimal contrast'))]));
+          if (fade) dock.append(h('p', { class: 'kb-note', text: L('这一组你已经连着四题第一次就选对，所以不再给“最小对比”。', 'You have chosen right first time on four items in a row in this set, so the minimal contrast is no longer offered.') }));
+        } else {
+          var first = B.status(idF);
+          dock.append(h('p', { class: 'kb-feedback' }, [
+            first === 'independent' ? L('对。', 'Yes. ') : first === 'assisted' ? L('对（有提示）。', 'Right (after help). ') : L('现在对了。', 'Right now. '), T(it, 'why')]));
+          if (it.trap) dock.append(h('p', {}, [h('span', { class: 'cb-flag', text: L('反向那一半', 'The other half') }), ' ', T(it, 'trap')]));
+          dock.append(h('div', { class: 'cb-tools' }, [playBtn(plain(it.frame, fillsOf(it, it.answer)), idF), nextBtn()]));
+        }
+      }
+      mainCol.append(dock);
+    }
+    function pickForm(it, form) {
+      var f = flow('c:' + it.id), idF = 'f:' + it.id, ok = form === it.answer, first = !B.items().some(function (x) { return x.id === idF && x.first; });
+      B.attempt(idF, { correct: ok, response: { form: form, intent: intentsOf(it)[f.intent].form, band: band } });
+      st.counts[it.set] = st.counts[it.set] || {}; st.counts[it.set][form] = (st.counts[it.set][form] || 0) + 1;
+      if (first) {
+        st.tried[it.set] = (st.tried[it.set] || 0) + 1;
+        var r = st.recent[it.set] = (st.recent[it.set] || []).concat([{ form: form, ok: ok }]).slice(-3);
+        st.habit = r.length === 3 && r.every(function (x) { return x.form === r[0].form; }) && r.some(function (x) { return !x.ok; }) ? formOf(it.set, form).label : null;
+        st.streak[it.set] = B.status(idF) === 'independent' ? (st.streak[it.set] || 0) + 1 : 0;
+      }
+      if (ok) { f.done = true; f.last = null; f.hint = 0; }
+      else { f.last = form; f.showCue = true; B.emit('compare', { item: idF, chose: form, target: it.answer, grammatical: !!it.others[form].ok }); }
+      render();
+    }
+
+    /* ---- step 2: swap the form ---- */
+    function renderSwap(it) {
+      var f = flow('s:' + it.id), set = setsById[it.set], id = 's:' + it.id;
+      var card = h('div', { class: 'kb-card' });
+      card.append(stepLine(set.label));
+      if (T(it, 'sit')) card.append(h('p', { class: 'cb-sit', text: T(it, 'sit') }));
+      card.append(h('div', { class: 'cb-pair' }, [
+        h('div', {}, [h('b', { text: L('原来的句子', 'The original') }), h('span', { class: 'cb-sent' }, [sentence(it.frame, fillsOf(it, it.from), tone(it.set, it.from))]), h('p', { class: 'kb-note', text: T(it, 'fromMeans') })]),
+        h('div', {}, [h('b', { text: L('只换形式', 'Only the form is swapped') }), h('span', { class: 'cb-sent' }, [sentence(it.frame, fillsOf(it, it.to), tone(it.set, it.to))])])]));
+      mainCol.append(card);
+      var dock = h('div', { class: 'kb-card cb-dock' });
+      var cats = CHANGES.filter(function (c) { return pack.changes.indexOf(c.id) >= 0; });
+      dock.append(h('p', { class: 'kb-prompt', text: L('情境不变。换了以后，变了什么？', 'The situation stays the same. What has changed?') }));
+      var w = why(L('会选还不够：要说得出另一个形式会把意思带到哪儿去，包括“句子不成立”和“没差别”。', 'Choosing is not enough: you should be able to say where the other form takes the meaning, including “not correct” and “no difference”.')); if (w && f.cat === undefined) dock.append(h('p', { class: 'kb-note', text: w }));
+      dock.append(h('div', { class: 'cb-opts' }, cats.map(function (c, i) {
+        var cls = f.cat === undefined ? '' : (c.id === it.change ? 'right' : (f.cat === c.id ? 'off' : ''));
+        return optBtn(i + 1, L(c.zh, c.en), cls, function () {
+          f.cat = c.id; f.catOk = c.id === it.change;
+          B.emit('compare', { item: id, from: it.from, to: it.to, judged: c.id });
+          if (!f.catOk || !it.means) { f.done = true; B.attempt(id, { correct: f.catOk, response: { change: c.id, band: band } }); }
+          render();
+        }, f.cat !== undefined);
+      })));
+      if (f.cat !== undefined && f.catOk && it.means) {
+        dock.append(h('p', { class: 'kb-prompt', text: L('那么新句子说的是：', 'So the new sentence says:') }));
+        dock.append(h('div', { class: 'cb-opts' }, it.means.map(function (m, i) {
+          var cls = f.mean === undefined ? '' : (m.ok ? 'right' : (f.mean === i ? 'off' : ''));
+          return optBtn(i + 1, T(m, 't'), cls, function () {
+            f.mean = i; f.done = true;
+            B.attempt(id, { correct: !!m.ok, response: { change: f.cat, meaning: i, band: band } });
+            render();
+          }, f.mean !== undefined);
+        })));
+      }
+      if (f.done) {
+        var ok = B.status(id) === 'independent' || B.status(id) === 'assisted';
+        dock.append(h('p', { class: 'kb-feedback' + (ok ? '' : ' warn') }, [
+          ok ? L('对。', 'Yes. ') : (band === 'youth' ? L('错在哪一类：', 'Kind of error: ') + (f.catOk ? L('变化的种类对了，新意思没对上。', 'the kind of change was right, the new meaning was not. ') : L('变化的种类没对上。', 'the kind of change was not right. ')) : L('不是这一个。', 'Not this one. ')),
+          T(it, 'why')]));
+        dock.append(h('div', { class: 'cb-tools' }, [it.change === 'invalid' ? null : playBtn(plain(it.frame, fillsOf(it, it.to)), id), nextBtn()]));
+      }
+      mainCol.append(dock);
+    }
+
+    /* ---- step 3: read it back (given a form, what did the speaker mean) ---- */
+    function renderRead(it) {
+      var f = flow('r:' + it.id), set = setsById[it.set], id = 'r:' + it.id;
+      var card = h('div', { class: 'kb-card' });
+      card.append(stepLine(set.label));
+      if (T(it, 'sit')) card.append(h('p', { class: 'cb-sit', text: T(it, 'sit') }));
+      var k = it.mark ? it.tl.indexOf(it.mark) : -1;
+      card.append(h('p', { class: 'cb-sent', lang: pack.lang }, k < 0 ? [it.tl] : [it.tl.slice(0, k), h('span', { class: 'gap ' + tone(it.set, it.form), text: it.mark }), it.tl.slice(k + it.mark.length)]));
+      card.append(h('div', { class: 'cb-tools' }, [playBtn(it.tl, id)]));
+      mainCol.append(card);
+      var dock = h('div', { class: 'kb-card cb-dock' });
+      dock.append(h('p', { class: 'kb-prompt', text: T(it, 'q') || L('说这句话的人想表达什么？', 'What does the speaker mean?') }));
+      var w = why(L('听别人说话时没有人告诉你意图，只有形式。', 'When you listen to someone, nobody tells you the intent: you only get the form.')); if (w && f.pick === undefined) dock.append(h('p', { class: 'kb-note', text: w }));
+      dock.append(h('div', { class: 'cb-opts' }, it.opts.map(function (o, i) {
+        var cls = f.pick === undefined ? '' : (o.ok ? 'right' : (f.pick === i ? 'off' : ''));
+        return optBtn(i + 1, T(o, 't'), cls, function () {
+          f.pick = i; B.attempt(id, { correct: !!o.ok, response: { option: i, band: band } }); render();
+        }, f.pick !== undefined);
+      })));
+      if (f.pick !== undefined) {
+        var ok = it.opts[f.pick].ok;
+        dock.append(h('p', { class: 'kb-feedback' + (ok ? '' : ' warn') }, [ok ? L('对。', 'Yes. ') : L('不是这一个。', 'Not this one. '), T(it, 'why')]));
+        dock.append(h('div', { class: 'cb-tools' }, [nextBtn()]));
+      }
+      mainCol.append(dock);
+    }
+
+    /* ---- step 4: your own sentence ---- */
+    function norm(x) { return (x || '').toLowerCase().replace(/[’‘`]/g, "'"); }
+    function toks(x) { return norm(x).match(/[\p{L}\p{N}']+/gu) || []; }
+    function runCheck(c, text) {
+      var tk = toks(text), joined = ' ' + tk.join(' ') + ' ';
+      if (c.any) return c.any.some(function (p) { return joined.indexOf(' ' + norm(p) + ' ') >= 0; });
+      if (c.next) return tk.some(function (wd, i) {
+        if (c.next.after.indexOf(wd) < 0 || i + 1 >= tk.length) return false;
+        var n = tk[i + 1];
+        return c.next['in'] ? c.next['in'].indexOf(n) >= 0 : c.next.suffix.some(function (sf) { return n.length > sf.length && n.slice(-sf.length) === sf; });
+      });
+      if (c.suffix) return tk.some(function (wd) { return c.suffix.some(function (sf) { return wd.length > sf.length + 1 && wd.slice(-sf.length) === sf; }); });
+      if (c.mark) return text.indexOf(c.mark) >= 0;
+      return false;
+    }
+    function renderOwn(it) {
+      var f = flow('o:' + it.id), set = setsById[it.set], id = 'o:' + it.id;
+      var spec = band === 'adult' && it.adult ? it.adult : it, minS = band === 'adult' ? 2 : 1;
+      var card = h('div', { class: 'kb-card' });
+      card.append(stepLine(set.label));
+      card.append(h('p', { class: 'kb-prompt', text: T(spec, 'prompt') }));
+      var w = why(L('自己造的句子里没有人替你选形式；页面只查形式和线索词，意思对不对要你自己或同伴判断。', 'In your own sentence nobody picks the form for you. The page checks only the form and a cue word; whether the meaning is right is for you or a partner to judge.')); if (w) card.append(h('p', { class: 'kb-note', text: w }));
+      if (f.partner) { mainCol.append(card, partnerCard(it, f)); return; }
+      var ta = h('textarea', { lang: pack.lang, 'aria-label': L('你的句子', 'Your sentence'), disabled: !!f.recorded, oninput: function (e) { f.text = e.target.value; } });
+      ta.value = f.text || '';
+      card.append(ta);
+      card.append(h('p', { class: 'kb-note', text: L('这一步不给范例。页面不判语法，也不听你说；可以先说出来再打字。', 'No model sentence is shown in this step. The page does not judge grammar and does not listen; say it aloud first if you like, then type it.') }));
+      if (f.res) {
+        var li = f.res.checks.map(function (c) { return h('li', { class: c.ok ? '' : 'no' }, [icon(c.ok ? 'check' : 'warn', c.ok ? L('有', 'found') : L('没找到', 'not found')), ' ' + c.t]); });
+        card.append(h('ul', { class: 'cb-checks' }, li));
+        card.append(h('p', { class: 'kb-feedback' + (f.res.pass ? '' : ' warn'), text: f.res.pass
+          ? L('形式和线索都在。这只说明句子里用了要求的形式，不说明意思一定对。', 'The form and the cue are both there. That shows only that the required form is used, not that the meaning is right.')
+          : L('还差上面标出的地方。' + (f.recorded ? '' : '改一改再查，第一稿已经留下。'), 'The marked points are still missing. ' + (f.recorded ? '' : 'Revise and check again; your first draft is kept.')) }));
+      }
+      if (!f.recorded) {
+        card.append(h('div', { class: 'cb-tools' }, [h('button', { class: 'kb-btn primary', onclick: function () {
+          var text = f.text || ''; if (!text.trim()) return;
+          var checks = spec.checks.map(function (c) { return { t: T(c, 't'), ok: runCheck(c, text) }; });
+          (spec.avoid || []).forEach(function (c) { checks.push({ t: T(c, 't'), ok: !runCheck(c, text) }); });
+          var n = (text.match(/[.!?…。！？]+(\s|$)/g) || []).length;
+          if (minS > 1) checks.push({ t: L('两到三句话', 'Two or three sentences'), ok: n >= 2 });
+          var pass = checks.every(function (c) { return c.ok; });
+          if (!f.first) { f.first = text; B.emit('explain', { item: id, text: text, pass: pass }); } else B.emit('revise', { item: id, text: text, pass: pass });
+          f.res = { checks: checks, pass: pass }; render();
+        } }, f.res ? L('再查一次', 'Check again') : L('查一查', 'Check'))]));
+        if (f.res) {
+          card.append(h('p', { class: 'kb-prompt', text: L('再读一遍你的句子。它说的是不是：', 'Read your sentence again. Does it say: ') + T(it, 'intent') + L('？', '?') }));
+          card.append(h('div', { class: 'cb-tools' }, [[true, L('是，记下来', 'Yes, record it')], [false, L('不确定，也记下来', 'Not sure, record it anyway')]].map(function (b) {
+            return h('button', { class: 'kb-btn', onclick: function () {
+              f.recorded = true;
+              B.attempt(id, { correct: f.res.pass && b[0], selfReport: true, response: { first: f.first, final: f.text, formAndCue: f.res.pass, saysIntent: b[0], band: band } });
+              render();
+            } }, b[1]);
+          })));
+        }
+      } else {
+        card.append(h('p', { class: 'kb-note', text: L('已记为自评（不算答对）。', 'Recorded as a self-rating (not as a correct answer).') }));
+        card.append(h('div', { class: 'cb-tools' }, [
+          band === 'youth' && !f.partnerDone ? h('button', { class: 'kb-btn', onclick: function () { f.partner = true; render(); } }, [icon('people'), L(' 交给同伴读', ' Hand it to a partner')]) : null, nextBtn()]));
+        if (f.partnerDone) card.append(h('p', { class: 'kb-feedback' + (f.partnerOk ? '' : ' warn'), text: f.partnerOk ? L('同伴读出的意思和你想说的一样。', 'Your partner read the meaning you intended.') : L('同伴读出的是另一个意思。一起看看是形式还是线索让人读错了。', 'Your partner read the other meaning. Look together at whether the form or the cue led there.') }));
+      }
+      mainCol.append(card);
+    }
+    function partnerCard(it, f) {
+      var set = setsById[it.set];
+      return h('div', { class: 'kb-card' }, [
+        h('p', { class: 'kb-prompt', text: L('给同伴：只读这句话，不看题目。写的人想表达哪一个？', 'For the partner: read only this sentence, not the task. Which one did the writer mean?') }),
+        h('p', { class: 'cb-sent', lang: pack.lang, text: f.text }),
+        h('div', { class: 'cb-opts' }, set.forms.map(function (fm, i) {
+          return optBtn(i + 1, T(fm, 'means'), '', function () {
+            f.partner = false; f.partnerDone = true; f.partnerOk = fm.id === it.must;
+            B.attempt('p:' + it.id, { correct: f.partnerOk, selfReport: true, response: { partnerRead: fm.id, band: band } });
+            render();
+          });
+        }))]);
+    }
+
+    /* ---- child band: a picture and one sentence; two forms, marked by colour, no terms ---- */
+    function picEl(svg, alt) { var d = h('div', { class: 'cb-pic', role: 'img', 'aria-label': alt }); d.innerHTML = svg; return d; }
+    function renderChildChoose(q) {
+      var f = flow('cc:' + q.id), id = 'f:' + q.id, sd = q.sd, set = setsById[q.set];
+      var card = h('div', { class: 'kb-card' });
+      card.append(stepLine(''));
+      card.append(picEl(sd.pic, T(sd, 'alt')));
+      card.append(h('p', { class: 'cb-sent' }, [sentence(sd.frame, f.done ? fillsOf(sd, sd.form) : null, tone(q.set, sd.form))]));
+      mainCol.append(card);
+      var dock = h('div', { class: 'kb-card cb-dock' });
+      if (!f.done) {
+        dock.append(h('p', { class: 'kb-prompt', text: T(pack.child, 'ask') }));
+        dock.append(h('div', { class: 'cb-opts row' }, set.forms.map(function (fm) {
+          var words = fillsOf(sd, fm.id).join(' … ');
+          return h('button', { class: 'cb-opt form f' + fm.tone + (f.last === fm.id ? ' off' : ''), lang: pack.lang, onclick: function () {
+            var ok = fm.id === sd.form;
+            B.attempt(id, { correct: ok, response: { form: fm.id, band: band } });
+            if (ok) { f.done = true; speak(plain(sd.frame, fillsOf(sd, sd.form))); } else f.last = fm.id;
+            render();
+          } }, words);
+        })));
+        dock.append(h('div', { class: 'cb-tools' }, set.forms.map(function (fm) {
+          return h('button', { class: 'kb-btn', 'aria-label': L('听：', 'Hear: ') + plain(sd.frame, fillsOf(sd, fm.id)), onclick: function () { speak(plain(sd.frame, fillsOf(sd, fm.id))); B.emit('select', { item: id, listen: fm.id }); } }, [icon('speaker'), ' ' + fillsOf(sd, fm.id)[0]]);
+        })));
+        if (f.last) dock.append(h('p', { class: 'kb-feedback warn', text: L('再看看图：', 'Look at the picture again: ') + T(sd, 'why') + L(' 再选一次。', ' Have another go.') }));
+      } else {
+        dock.append(h('p', { class: 'kb-feedback', text: T(sd, 'why') }));
+        dock.append(h('div', { class: 'cb-tools' }, [playBtn(plain(sd.frame, fillsOf(sd, sd.form)), id), nextBtn()]));
+      }
+      mainCol.append(dock);
+    }
+    function renderChildRead(q) {
+      var f = flow('cr:' + q.id), id = 'r:' + q.id, sd = q.sd, text = plain(sd.frame, fillsOf(sd, sd.form));
+      var order = st.idx % 2 ? ['a', 'b'] : ['b', 'a'];
+      var card = h('div', { class: 'kb-card' });
+      card.append(stepLine(''));
+      card.append(h('p', { class: 'cb-sent' }, [sentence(sd.frame, fillsOf(sd, sd.form), tone(q.set, sd.form))]));
+      card.append(h('div', { class: 'cb-tools', style: 'justify-content:center' }, [playBtn(text, id)]));
+      mainCol.append(card);
+      var dock = h('div', { class: 'kb-card' });
+      dock.append(h('p', { class: 'kb-prompt', text: L('这句话说的是哪一幅图？', 'Which picture is this sentence about?') }));
+      dock.append(h('div', { class: 'cb-pics' }, order.map(function (k) {
+        var p = q.pair[k], cls = f.done && k === q.sideKey ? 'right' : (f.last === k ? 'off' : '');
+        var b = h('button', { class: cls, 'aria-label': T(p, 'alt'), disabled: !!f.done, onclick: function () {
+          var ok = k === q.sideKey;
+          B.attempt(id, { correct: ok, response: { picture: k, band: band } });
+          if (ok) f.done = true; else f.last = k;
+          render();
+        } });
+        b.innerHTML = p.pic; return b;
+      })));
+      if (f.done) { dock.append(h('p', { class: 'kb-feedback', text: T(sd, 'why') }), h('div', { class: 'cb-tools' }, [nextBtn()])); }
+      else if (f.last) dock.append(h('p', { class: 'kb-feedback warn', text: L('那一幅图是：', 'That picture is: ') + T(q.pair[f.last], 'why') + L(' 再选一次。', ' Have another go.') }));
+      mainCol.append(dock);
+    }
+    function renderChildOwn(q) {
+      var f = flow('co:' + q.id), id = 'o:' + q.id, sd = q.sd;
+      var card = h('div', { class: 'kb-card' });
+      card.append(stepLine(''));
+      card.append(picEl(sd.pic, T(sd, 'alt')));
+      card.append(h('p', { class: 'kb-prompt', text: T(pack.child, 'say') }));
+      card.append(h('p', { class: 'kb-note', text: L('孩子说给旁边的大人听。页面听不到，由大人记。', 'The child says it to the adult alongside. The page cannot hear; the adult records it.') }));
+      if (!f.done) {
+        card.append(h('div', { class: 'cb-tools' }, [['alone', L('自己说出来了', 'Said it alone')], ['help', L('提醒后说出来了', 'Said it after a reminder')], ['notyet', L('还没说出来', 'Not yet')]].map(function (b) {
+          return h('button', { class: 'kb-btn', onclick: function () {
+            f.done = true; if (b[0] === 'help') B.hint(id, 'adult');
+            B.attempt(id, { correct: b[0] === 'alone', selfReport: true, response: { adultJudged: b[0], band: band } }); render();
+          } }, b[1]);
+        })));
+      } else {
+        card.append(h('p', { class: 'cb-sent' }, [sentence(sd.frame, fillsOf(sd, sd.form), tone(q.set, sd.form))]));
+        card.append(h('div', { class: 'cb-tools' }, [playBtn(plain(sd.frame, fillsOf(sd, sd.form)), id), nextBtn()]));
+      }
+      mainCol.append(card);
+    }
+
+    /* ---- end of a round ---- */
+    function renderDone() {
+      var s = B.summary();
+      var lines = [];
+      var done = B.items().filter(function (x) { return x.first && !x.first.selfReport && /^(f|s|r):/.test(x.id); });
+      var alone = done.filter(function (x) { return B.status(x.id) === 'independent'; }).length;
+      if (child()) {
+        lines.push(L('给大人看：这一轮孩子自己选对了 ' + alone + ' 幅，另外 ' + (done.length - alone) + ' 幅要再看一次图才选对。', 'For the adult: this round the child chose ' + alone + ' right alone; ' + (done.length - alone) + ' needed a second look at the picture.'));
+        lines.push(L('下次从需要再看一次的那几幅开始。不用给孩子看数字。', 'Next time start with the ones that needed a second look. There is no need to show the child the numbers.'));
+      } else if (band === 'youth') {
+        lines.push(L('没看提示、第一次就做对的：' + alone + ' / ' + done.length + '。', 'Right first time without help: ' + alone + ' / ' + done.length + '.'));
+        lines.push(L('这只说明在给定的小情境里分得开这几对形式；自己说话写作时会不会选对，要看第 4 步和以后的作文。', 'This shows only that you can tell these pairs apart in a small given context. Whether you choose right in your own speaking and writing shows in step 4 and in later writing.'));
+      } else {
+        lines.push(L('这一段做到了：' + done.length + ' 个情境里有 ' + alone + ' 个没看提示、第一次就选对。', 'What you managed in this session: in ' + alone + ' of ' + done.length + ' situations you chose right first time without help.'));
+        lines.push(L('这是受控语境里的初步证据，不代表已经掌握；提示后改对的不算独立做对。', 'This is tentative evidence from a controlled context, not mastery; a corrected choice after help is not counted as independent.'));
+      }
+      if (s.selfReported) lines.push(L('自评（或由大人、同伴判断）的 ' + s.selfReported + ' 条单独记，不算答对。', s.selfReported + ' self-rated items (or judged by an adult or partner) are kept separately and not counted as correct.'));
+      mainCol.append(h('div', { class: 'kb-card' }, [h('p', { class: 'kb-prompt', text: L('这一轮做完了。', 'This round is done.') })].concat(lines.map(function (t) { return h('p', { text: t }); }), [
+        h('div', { class: 'cb-tools' }, modes.filter(function (m) { return m.id !== st.mode && !(child() && m.id === 'swap'); }).map(function (m) {
+          return h('button', { class: 'kb-btn', onclick: function () { st.mode = m.id; ui.setMode(m.id); B.emit('view', { mode: m.id, band: band }); enter(); } }, m.label);
+        }).concat([h('button', { class: 'kb-btn', onclick: function () { enter(); } }, L('这一步再来一轮（不算第一次）', 'This step again (not counted as first attempts)'))]))])));
+    }
+
+    /* ---- bar and side ---- */
+    function renderBar() {
+      bar.innerHTML = '';
+      var bands = [['child', L('儿童', 'Child')], ['youth', L('青少年', 'Youth')], ['adult', L('成人', 'Adult')]].filter(function (b) { return b[0] !== 'child' || hasChild; });
+      bar.append(h('span', { class: 'kb-note', text: L('对象：', 'For: ') }), h('div', { class: 'cb-seg', role: 'group', 'aria-label': L('年龄段', 'Age band') }, bands.map(function (b) {
+        return h('button', { 'aria-pressed': band === b[0] ? 'true' : 'false', onclick: function () {
+          if (band === b[0]) return; band = b[0]; applyBand();
+          if (child() && st.mode === 'swap') { st.mode = 'choose'; ui.setMode('choose'); }
+          B.emit('view', { band: band, mode: st.mode }); enter();
+        } }, b[1]);
+      })));
+      if (!child()) {
+        bar.append(h('label', { class: 'kb-variant' }, [band === 'youth' ? L('先练哪一对 ', 'Which pair first ') : L('练哪一对 ', 'Pair '), h('select', { onchange: function (e) { st.set = e.target.value; B.emit('highlight', { set: st.set }); enter(); } },
+          [h('option', { value: 'all', text: L('全部', 'All'), selected: st.set === 'all' })].concat(pack.sets.map(function (x) { return h('option', { value: x.id, text: x.label, selected: x.id === st.set }); })))]));
+        if (band === 'adult' && st.mode === 'choose') bar.append(h('label', { class: 'kb-variant' }, [L('这一段 ', 'This session '), h('select', { onchange: function (e) { st.len = +e.target.value; enter(); } },
+          [[6, L('约 5 分钟（6 题）', 'about 5 min (6 items)')], [12, L('约 10 分钟（12 题）', 'about 10 min (12 items)')], [0, L('全部', 'all items')]].map(function (o) { return h('option', { value: o[0], text: o[1], selected: st.len === o[0] }); }))]));
+      }
+      ageBox.innerHTML = '';
+      var whyEl = KTBlock.ageWhy && KTBlock.ageWhy('choose-by-intent', band); if (whyEl) ageBox.append(whyEl);
+    }
+    function renderSide() {
+      side.innerHTML = '';
+      var it = cur(), setKey = it && it.set ? it.set : (st.set !== 'all' ? st.set : pack.sets[0].id), set = setsById[setKey];
+      if (child()) {
+        side.append(h('div', { class: 'kb-card' }, [h('h2', {}, [icon('people'), ' ', L('给旁边的大人', 'For the adult alongside')]),
+          h('p', { text: T(pack.child, 'adult') }),
+          h('p', { class: 'kb-note', text: L('一轮六幅，约五分钟。两种颜色是两种说法；不讲语法名称。', 'Six pictures a round, about five minutes. The two colours are the two ways of saying it; no grammar terms.') })]));
+        var doneC = B.items().filter(function (x) { return x.first && /^(f|r):/.test(x.id); });
+        if (doneC.length) side.append(h('div', { class: 'kb-card' }, [h('h2', { text: L('给大人的记录', 'Record for the adult') }),
+          h('p', { text: L('自己做对：', 'Did alone: ') + doneC.filter(function (x) { return B.status(x.id) === 'independent'; }).length }),
+          h('p', { text: L('再看一次才对：', 'Needed a second look: ') + doneC.filter(function (x) { return B.status(x.id) !== 'independent'; }).length })]));
+        return;
+      }
+      if (band === 'adult' && st.mode === 'choose' && st.idx < st.queue.length) side.append(h('div', { class: 'kb-card' }, [h('h2', { text: L('这一段的目标', 'Goal for this session') }),
+        h('p', { text: L('在 ' + st.queue.length + ' 个情境里，先定意思再选形式：', 'In ' + st.queue.length + ' situations, settle the meaning first and then choose the form: ') + (st.set === 'all' ? pack.sets.map(function (x) { return x.label; }).join(L('、', ', ')) : set.label) + L('。', '.') })]));
+      // the rule: adults get it (with terms and a comparison) before answering; youth get it after three first attempts in the set
+      var showRule = band === 'adult' || (st.tried[setKey] || 0) >= 3 || st.mode !== 'choose';
+      if (showRule) side.append(h('div', { class: 'kb-card' }, [h('h2', { text: set.label + ' · ' + (band === 'adult' ? L('规则', 'The rule') : L('规则（你试过以后）', 'The rule (now that you have tried)')) }),
+        h('p', { text: T(set, 'rule') }),
+        h('p', {}, [h('span', { class: 'cb-flag', text: L('规则管不到的地方', 'Where the rule stops') }), ' ', T(set, 'limit')]),
+        band === 'adult' && T(set, 'compare') ? h('p', { class: 'kb-note', text: L('和你已会的语言比：', 'Compared with a language you know: ') + T(set, 'compare') }) : null]));
+      else side.append(h('div', { class: 'kb-card' }, [h('h2', { text: set.label + ' · ' + L('先自己找规律', 'Work out the pattern first') }),
+        h('p', { text: L('这一对做满三题，规则会出现在这里。现在先想：是什么决定了选哪一个？', 'After three items in this pair the rule appears here. For now: what do you think decides the choice?') }),
+        h('p', { class: 'kb-note', text: L('已做 ', 'Done: ') + (st.tried[setKey] || 0) + ' / 3' })]));
+      var c = st.counts[setKey] || {};
+      side.append(h('div', { class: 'kb-card' }, [h('h2', { text: L('这一对你选过', 'In this pair you have chosen') }),
+        h('div', { class: 'cb-count' }, set.forms.map(function (fm) { return h('span', { style: 'border-left-color: var(--t' + fm.tone + ')', text: fm.label + ' × ' + (c[fm.id] || 0) }); })),
+        h('p', { class: 'kb-note', text: L('只记选了哪个、各几次，不打分。', 'Only which form and how often; no score.') })]));
+      if (band === 'youth') {
+        var okSets = pack.sets.map(function (x) {
+          var n = pack.items.filter(function (i) { return i.set === x.id && B.status('f:' + i.id) === 'independent'; }).length;
+          return n ? x.label + ' × ' + n : null;
+        }).filter(Boolean);
+        side.append(h('div', { class: 'kb-card' }, [h('h2', { text: L('不用帮忙就选对的', 'Chosen right without help') }),
+          okSets.length ? h('ul', { class: 'cb-list' }, okSets.map(function (t) { return h('li', { text: t }); })) : h('p', { class: 'kb-note', text: L('还没有。', 'Nothing yet.') })]));
+      }
+      side.append(h('div', { class: 'kb-card' }, [h('h2', { text: L('这一对练的知识点', 'Knowledge points in this pair') }), h('p', { class: 'kb-note', text: (set.kcs || []).join(' · ') })]));
+    }
+
+    function render() {
+      renderBar();
+      mainCol.innerHTML = '';
+      var it = cur();
+      if (!st.queue.length) mainCol.append(h('div', { class: 'kb-card' }, [h('p', { text: L('这一对在这一步没有题目，换一对或换一步。', 'This pair has no items in this step; pick another pair or step.') })]));
+      else if (!it) renderDone();
+      else if (child()) { if (st.mode === 'read') renderChildRead(it); else if (st.mode === 'own') renderChildOwn(it); else renderChildChoose(it); }
+      else if (st.mode === 'choose') renderChoose(it);
+      else if (st.mode === 'swap') renderSwap(it);
+      else if (st.mode === 'read') renderRead(it);
+      else renderOwn(it);
+      renderSide();
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+      var k = parseInt(e.key, 10); if (!(k >= 1 && k <= 4)) return;
+      var groups = mainCol.querySelectorAll('.cb-opts'), live = null;
+      for (var i = 0; i < groups.length; i++) if (groups[i].querySelector('button:not(:disabled)')) live = groups[i];
+      var btn = live && live.querySelectorAll('button')[k - 1];
+      if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
+    });
+
+    enter();
+  }
+})();
+</script>
+</body>
+</html>

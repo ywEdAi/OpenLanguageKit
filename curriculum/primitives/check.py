@@ -164,7 +164,7 @@ def check_primitives_en(errors):
             errors.append(f'primitives.en.json: type differs at {path}')
     for z, e in zip(zh, en):
         shape({k: v for k, v in z.items() if k != 'implementations'}, e, z['id'])
-        for k in ('family', 'status', 'nameEn'):
+        for k in ('family', 'nameEn'):   # status changes as pages are added; the Chinese file is authoritative
             if z.get(k) != e.get(k): errors.append(f"primitives.en.json: {z['id']} {k} changed")
 
 
